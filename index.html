@@ -281,7 +281,7 @@ body{padding-top:18px}
 body{background-image:linear-gradient(rgba(243,236,220,.88),rgba(243,236,220,.94)),url(bg.jpg);background-size:cover;background-position:center top;background-attachment:fixed}
 .pbtns .btn{font-size:16px!important;padding:12px 30px!important;font-weight:700!important}
 .gcard p{color:#8d8471!important}.gcard h3{color:#2b2620!important}
-</style>
+#staffGrid,.staff-grid{display:none!important}</style>
 </head>
 <body>
 
@@ -473,7 +473,7 @@ function render(){
    
    <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">答疑精选</div></div>
    <div class="card numcard"><div class="num">9</div><div class="lbl">AI工具</div></div></div>
-   <h2 class="sec">AI工具 · 一键出片</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
+   `;
   bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
   return;
  }
@@ -499,7 +499,7 @@ function render(){
  }
  if(curTab==="staff"){
   main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">填上主题，AI 直接生成脚本和分镜，点开就能用。</p><div class="grid" style="margin-bottom:14px"><a class="card" href="ai-tools.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>大模型工具大全</h3><p>点开直接看</p></a></div>
-  <div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
+  `;
   bindCards();return;
  }
  const kindMap={inspiration:"inspiration",review:"review",material:"material"};
@@ -637,7 +637,7 @@ function doSearch(){const kw=$("#q").value.trim();if(!kw){$("#q").focus();return
 $("#goSearch").onclick=doSearch;
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 </script>
-<nav class="bottomnav"><button onclick="goTab('home')">首页</button><button onclick="goTab('topics')">每日选题</button><button onclick="goTab('staff')">AI工具</button><button onclick="copyWx(this)">学习咨询</button></nav>
+<nav class="bottomnav"><button onclick="goTab('home')">首页</button><button onclick="goTab('free')">免费资料</button><button onclick="goTab('staff')">AI工具</button><button onclick="copyWx(this)">学习咨询</button></nav>
 <button id="tipBtn" style="position:fixed;right:18px;bottom:86px;z-index:99;background:#b5462f;color:#fff;border:none;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(60,45,20,.3)">🍵 请我喝杯茶</button>
 <div id="tipModal" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(30,25,18,.72);align-items:center;justify-content:center;padding:18px">
 <div style="background:#fffdf7;border-radius:20px;padding:22px;max-width:640px;width:100%;text-align:center;max-height:92vh;overflow:auto">
