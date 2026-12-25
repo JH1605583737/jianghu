@@ -276,6 +276,7 @@ body{padding-top:18px}
 .gcard[data-tab="staff"] b{color:#f2e7cf}.gcard[data-tab="staff"] span{color:#c9b896}
 @media(max-width:699px){.gcard[data-tab="staff"]{grid-column:span 1}}
 .pname{font-size:32px}.pintro{font-size:16px;line-height:1.75}
+@media(max-width:699px){.grid{grid-template-columns:1fr 1fr!important}.num{font-size:26px!important}.numcard{padding:14px 8px!important}}
 </style>
 </head>
 <body>
@@ -469,7 +470,7 @@ function render(){
    <div class="card numcard"><div class="num">${items.length}</div><div class="lbl">内容库总条数</div></div>
    <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">每日选题</div></div>
    <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">爆款脚本</div></div>
-   <div class="card numcard"><div class="num">3000+</div><div class="lbl">解答难题</div></div>
+   
    <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">答疑精选</div></div>
    <div class="card numcard"><div class="num">9</div><div class="lbl">AI工具</div></div></div>
    <h2 class="sec">AI工具 · 一键出片</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
