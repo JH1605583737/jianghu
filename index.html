@@ -297,11 +297,7 @@ body{background-image:linear-gradient(rgba(243,236,220,.88),rgba(243,236,220,.94
 <div style="font-size:17px;color:#2b2620;margin-top:4px">《职场秘籍＋人情世故笔记》＋《江湖见闻录随笔合集》免费领</div>
 <div style="font-size:14px;color:#8d8471;margin-top:4px" id="giftTip">加微信领取 · 点这里复制微信号</div></div>
 <script>document.getElementById("gift").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");document.getElementById("giftTip").textContent="微信号已复制，去微信添加领取";};</script></section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 6px">
-<div class="gcard" data-tab="topics"><b>每日选题</b><span>每天新增3条师徒选题，拿去就能拍</span></div>
-<div class="gcard" data-tab="scripts"><b>爆款脚本</b><span>完整60秒脚本，照着念就能出片</span></div>
-<div class="gcard" data-tab="viral"><b>免费资料</b><span>金句、避坑清单、迷茫必看，点开免费领</span></div>
-<div class="gcard" data-tab="material"><b>AI资料</b><span>大模型工具大全，免费下载</span></div>
-<div class="gcard" data-tab="inspiration"><b>答疑精选</b><span>职场人情难题的真实问答</span></div>
+<div class="gcard" data-tab="articles"><h3>公众号文章</h3><p>江湖见闻录全部文章，点开阅读</p></div><div class="gcard" data-tab="inspiration"><b>答疑精选</b><span>职场人情难题的真实问答</span></div>
 <div class="gcard" data-tab="staff"><b>AI工具</b><span>填个主题，AI直接给你出脚本和分镜</span></div>
 </div>
 <script>document.querySelectorAll(".gcard").forEach(function(c){c.onclick=function(){var b=document.querySelector('nav.tabs button[data-tab="'+c.dataset.tab+'"]');if(b){b.click();b.scrollIntoView({behavior:"smooth",block:"start"});}}});</script>
@@ -438,7 +434,7 @@ function catOf(it){
  if(it.kind==="review")return"review";
  return"material";
 }
-const TABS=[["home","首页"],["topics","每日选题"],["scripts","爆款脚本"],["viral","免费资料"],["material","AI资料"],["inspiration","答疑精选"],["staff","AI工具"]];
+const TABS=[["home","首页"],["articles","公众号文章"],["inspiration","答疑精选"],["staff","AI工具"]];
 let curTab="home";
 const EMPLOYEES=[
 ["一键出片包","填个主题，一次出选题+脚本+分镜+标题全套","你是「江湖见闻录」的AI助手。账号定位：AI师徒对话讲人性、利益、人情世故，横屏60秒。\n我给你一个主题，你一次输出全套：\n1) 爆款标题3个（20字内，前10字出冲突词）\n2) 60秒师徒脚本：钩子0-3秒/冲突3-18/升级18-35/转折35-50/金句50-60，每句台词≤15字，标明师父/徒弟\n3) 8镜分镜表：镜号/时长/画面/台词/机位\n4) 封面大字文案（两行内）\n5) 简介+3-5个标签+置顶评论站队问题\n我的主题："],
@@ -472,8 +468,8 @@ function render(){
   const max=Math.max(1,...Object.values(cats));
   main.innerHTML=`<div class="grid">
    <div class="card numcard"><div class="num">${items.length}</div><div class="lbl">内容库总条数</div></div>
-   <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">每日选题</div></div>
-   <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">爆款脚本</div></div>
+   <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">公众号文章</div></div>
+   <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">公开内容</div></div>
    
    <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">答疑精选</div></div>
    <div class="card numcard"><div class="num">9</div><div class="lbl">AI工具</div></div></div>
@@ -488,6 +484,10 @@ function render(){
   <button class="btn" id="refreshHot" style="margin-bottom:12px">刷新热点</button>
   ${list.length?list.map(hotRow).join(""):'<div class="empty">没有匹配的热点</div>'}`;
   $("#refreshHot").onclick=()=>refreshHotspots(true);return;
+ }
+ if(curTab==="articles"){
+  main.innerHTML=`<h2 class="sec">公众号文章</h2><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/0kbfxBnaIjzWN3bEpVpHVA" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">公众号</span><h3>江湖见闻录合集</h3><p>点开阅读全部文章</p></a></div><p style="color:#8d8471;margin-top:14px">更多文章陆续同步中。想看哪篇、想聊哪个难题，加微信 JH1605583737。</p>`;
+  return;
  }
  if(curTab==="staff"){
   main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">填上主题，AI 直接生成脚本和分镜，点开就能用。</p>
