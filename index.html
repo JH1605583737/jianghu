@@ -291,12 +291,12 @@ function openItem(it){
  openModal(it.title,it.tag+" · "+(it.status||""),it.body,del?`<div style="margin-top:14px">${del}</div>`:"");
  const d=$("#mDel");if(d)d.onclick=()=>{saveLocal(localItems().filter(x=>x.id!==it.id));$("#modal").classList.remove("open");render()};
 }
-function aiSettings(){try{return Object.assign({base:"https://api.deepseek.com/v1",model:"deepseek-chat",key:""},JSON.parse(localStorage.getItem(AI_KEY)||"{}"))}catch(e){return{base:"https://api.deepseek.com/v1",model:"deepseek-chat",key:""}}}
+function aiSettings(){try{return Object.assign({base:"https://apihub.agnes-ai.com/v1",model:"agnes-2.5-flash",key:""},JSON.parse(localStorage.getItem(AI_KEY)||"{}"))}catch(e){return{base:"https://apihub.agnes-ai.com/v1",model:"agnes-2.5-flash",key:""}}}
 function openEmployee(i){
  const e=EMPLOYEES[i],tpl=empTemplate(e),s=aiSettings();
  const extra=`<div style="margin-top:18px;border-top:1px solid #3a2f1c;padding-top:14px">
  <h3 style="font-size:17px">AI生成（自带Key）</h3>
- <p style="font-size:13px;color:#a99a7d">API Key 只存本机浏览器（localStorage），不上传到任何服务器；生成请求由你的浏览器直接发给所填 API 地址。没有 Key 可去 <a href="https://platform.deepseek.com" target="_blank" rel="noopener">DeepSeek 开放平台</a> 注册获取。</p>
+ <p style="font-size:13px;color:#a99a7d">API Key 只存本机浏览器（localStorage），不上传到任何服务器；生成请求由你的浏览器直接发给所填 API 地址。没有 Key 可去 <a href="https://platform.agnes-ai.com" target="_blank" rel="noopener">Agnes 开放平台</a> 注册获取。</p>
  <div class="addform" style="display:flex;border:none;padding:0">
  <label style="font-size:13px;color:#a99a7d">API地址</label><input id="aiBase" value="${esc(s.base)}">
  <label style="font-size:13px;color:#a99a7d">模型</label><input id="aiModel" value="${esc(s.model)}">
@@ -313,7 +313,7 @@ function openEmployee(i){
   const base=$("#aiBase").value.trim().replace(/\/+$/,""),model=$("#aiModel").value.trim(),key=$("#aiKey").value.trim(),req=$("#aiReq").value.trim();
   localStorage.setItem(AI_KEY,JSON.stringify({base,model,key}));
   const msg=$("#aiMsg"),out=$("#aiOut");
-  if(!key){msg.innerHTML='先填 API Key 才能生成。没有 Key 去 <a href="https://platform.deepseek.com" target="_blank" rel="noopener">DeepSeek 开放平台</a> 注册获取，填进来只存本机。';return}
+  if(!key){msg.innerHTML='先填 API Key 才能生成。没有 Key 去 <a href="https://platform.agnes-ai.com" target="_blank" rel="noopener">Agnes 开放平台</a> 注册获取，填进来只存本机。';return}
   if(!req){msg.textContent="先写你的需求。";return}
   msg.textContent="生成中…";out.textContent="";$("#aiOps").style.display="none";
   try{
