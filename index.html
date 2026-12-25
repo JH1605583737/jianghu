@@ -297,8 +297,8 @@ body{background-image:linear-gradient(rgba(243,236,220,.88),rgba(243,236,220,.94
 <div style="font-size:17px;color:#2b2620;margin-top:4px">《职场秘籍＋人情世故笔记》＋《江湖见闻录随笔合集》免费领</div>
 <div style="font-size:14px;color:#8d8471;margin-top:4px" id="giftTip">加微信领取 · 点这里复制微信号</div></div>
 <script>document.getElementById("gift").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");document.getElementById("giftTip").textContent="微信号已复制，去微信添加领取";};</script></section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 6px">
-<div class="gcard" data-tab="articles"><h3>我的故事</h3><p>江湖见闻录全部文章，点开阅读</p></div><div class="gcard" data-tab="inspiration"><b>答疑精选</b><span>职场人情难题的真实问答</span></div>
-<div class="gcard" data-tab="staff"><b>AI工具</b><span>实测能打开的AI工具，点开就能用</span></div>
+<div class="gcard" data-tab="articles"><b>我的故事</b><span>废了10个号涨30万粉、穷二代闯荡经历，都在这</span></div><div class="gcard" data-tab="inspiration"><b>答疑精选</b><span>借钱、占便宜、抢功劳，3000+难题里挑的真问答</span></div>
+<div class="gcard" data-tab="course"><b>课程介绍</b><span>江湖AI课程，点开看学什么、怎么学</span></div><div class="gcard" data-tab="free"><b>免费资料</b><span>提示词、起号要点、精选工具，免费拿</span></div><div class="gcard" data-tab="staff"><b>AI工具</b><span>实测能打开的AI工具，点开就能用</span></div>
 </div>
 <script>document.querySelectorAll(".gcard").forEach(function(c){c.onclick=function(){var b=document.querySelector('nav.tabs button[data-tab="'+c.dataset.tab+'"]');if(b){b.click();b.scrollIntoView({behavior:"smooth",block:"start"});}}});</script>
    
@@ -466,7 +466,7 @@ function render(){
   items.forEach(it=>counts[catOf(it)]++);
   const cats={};hotspots.forEach(h=>{if(h.category)cats[h.category]=(cats[h.category]||0)+1});
   const max=Math.max(1,...Object.values(cats));
-  main.innerHTML=``;
+  main.innerHTML=`<h2 class="sec">精选</h2><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/ABV9LfirRugJ2t28GESHmQ" target="_blank" rel="noopener" style="text-decoration:none"><h3>废了10个抖音号后，我靠 AI 视频一个月涨了30万粉</h3><p>点开阅读</p></a><a class="card" href="mimang.pdf" target="_blank" rel="noopener" style="text-decoration:none"><h3>迷茫必看：穷二代闯荡社会的经历</h3><p>点开直接看</p></a><a class="card" href="course.pdf" target="_blank" rel="noopener" style="text-decoration:none"><h3>江湖AI课程介绍</h3><p>学习的请看</p></a><a class="card" href="prompts.html" style="text-decoration:none"><h3>短视频文案提示词</h3><p>免费，点开直接看</p></a></div>`;
   bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
   return;
  }
