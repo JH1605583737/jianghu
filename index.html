@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江湖见闻录 · 创作指挥中心</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0b08;color:#ece5d8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+a{color:#e8c476}
+header{padding:28px 18px 14px;text-align:center;border-bottom:1px solid #3a2f1c;background:linear-gradient(180deg,#1a1409,#0d0b08)}
+header h1{font-size:34px;letter-spacing:6px;color:#e8c476}
+header .slogan{color:#c9b896;margin-top:4px;letter-spacing:3px}
+header .meta{margin-top:10px;font-size:14px;color:#a99a7d}
+header .meta b{color:#ece5d8}
+.notice{max-width:1080px;margin:14px auto 0;padding:10px 14px;border:1px solid #4a3a1e;border-radius:10px;background:#171208;color:#d8c9a3;font-size:13px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+.searchbar{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:180px;padding:11px 14px;border-radius:10px;border:1px solid #4a3a1e;background:#171208;color:#ece5d8;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:6px 14px;border:1px solid #6b5527;border-radius:999px;background:#1d160b;color:#e8c476;cursor:pointer;font-size:14px}
+.chip:hover{background:#2a1f0e}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #3a2f1c;padding-bottom:10px;margin-bottom:18px}
+nav.tabs button{padding:8px 16px;border-radius:999px;border:1px solid #3a2f1c;background:#171208;color:#c9b896;cursor:pointer;font-size:15px}
+nav.tabs button.active{background:#e8c476;color:#1a1409;font-weight:700;border-color:#e8c476}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:#171208;border:1px solid #3a2f1c;border-radius:12px;padding:16px;cursor:pointer;overflow-wrap:anywhere}
+.card:hover{border-color:#e8c476}
+.card h3{font-size:16px;color:#f2e7cf;margin-bottom:6px}
+.card p{font-size:13px;color:#b3a284;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.tag{display:inline-block;font-size:12px;color:#e8c476;border:1px solid #6b5527;border-radius:999px;padding:1px 9px;margin:0 6px 8px 0}
+.numcard{text-align:center;cursor:default}
+.numcard .num{font-size:34px;color:#e8c476;font-weight:800}
+.numcard .lbl{color:#a99a7d;font-size:14px}
+h2.sec{color:#e8c476;font-size:20px;margin:22px 0 12px;letter-spacing:2px}
+.hot{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border:1px solid #2c2314;border-radius:10px;margin-bottom:8px;background:#14100a;overflow-wrap:anywhere}
+.hot .rank{color:#e8c476;font-weight:800;min-width:26px}
+.hot .plat{font-size:12px;color:#0d0b08;background:#e8c476;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.hot .heat{margin-left:auto;color:#c9b896;font-size:13px;white-space:nowrap}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.bar-row .name{width:90px;color:#c9b896;white-space:nowrap}
+.bar-track{flex:1;height:14px;background:#241b0e;border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#8a6d2f,#e8c476)}
+.btn{padding:8px 16px;border-radius:10px;border:1px solid #6b5527;background:#1d160b;color:#e8c476;cursor:pointer;font-size:14px}
+.btn:hover{background:#2a1f0e}
+.addform{display:none;gap:8px;flex-direction:column;margin:12px 0;padding:14px;border:1px dashed #6b5527;border-radius:12px}
+.addform input,.addform textarea{padding:10px;border-radius:8px;border:1px solid #4a3a1e;background:#0d0b08;color:#ece5d8;font-size:15px;width:100%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#171208;border:1px solid #6b5527;border-radius:16px 16px 0 0;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.sheet h3{color:#e8c476;font-size:20px;margin-bottom:10px;overflow-wrap:anywhere}
+.sheet pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;color:#ece5d8}
+.sheet .ops{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.empty{color:#a99a7d;padding:24px;text-align:center}
+footer{text-align:center;color:#77694e;font-size:13px;padding:24px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>江湖见闻录</h1>
+<div class="slogan">读懂人性，看透财富</div>
+<div class="meta">作者：<b>江湖见闻录</b>　·　公众号：<b>江湖见闻录</b>　·　AI短视频创作指挥中心</div>
+<div class="notice">独立版说明：本页不依赖 Muse，链接直接打开可用。内容库与热点为 2026-12-25 快照；8大数字员工提供可复制的模板与操作清单，并支持自带 API Key 直接 AI 生成（Key 只存本机浏览器）；热点打开时尝试实时抓取，失败显示缓存。灵感/复盘/素材的新增内容保存在本机浏览器（localStorage），换设备不同步。</div>
+</header>
+<div class="wrap">
+<div class="searchbar"><input id="q" type="search" placeholder="搜索标题、正文、标签…（在当前标签页内过滤）"></div>
+<div style="font-size:14px;color:#a99a7d;margin-bottom:8px">全网秒搜（点击新窗口打开抖音搜索；长按可改搜B站/百度，见下方按钮）</div>
+<div class="chips" id="chips"></div>
+<div class="chips" id="engines"></div>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+</div>
+<footer>江湖见闻录 · 山中听风雨，世间识人心</footer>
+<div class="modal" id="modal"><div class="sheet">
+<h3 id="mTitle"></h3><div id="mTag"></div><pre id="mBody"></pre>
+<div class="ops"><button class="btn" id="mCopy">复制正文</button><button class="btn" id="mClose">关闭</button></div>
+</div></div>
+<script>
+const ITEMS=[
+[1,"copy","师徒对话·人性","为什么越亲近的人，越见不得你好","师徒稿（已交付约60秒版）。定位：亲近关系里的嫉妒与利益，结尾金句收束。可在此补全文、改标题、标已拍。","已入库"],
+[2,"copy","人性观察室","当众夸你的人，最要小心","人性观察室试水稿，约50秒。场景：当众夸奖背后的捧杀与试探。","已入库"],
+[3,"copy","人性观察室·利益","借钱不还的人，不是忘了，是算过账","人性观察室试水稿，约50秒。借钱见人品，拖延即选择。","已入库"],
+[4,"copy","人性观察室·职场","会上不说话的人，不是不懂","人性观察室试水稿，约50秒。沉默是观察，也是自保。","已入库"],
+[5,"inspiration","品牌","读懂人性，看透财富","江湖见闻录口号。作者与公众号同名「江湖见闻录」：视频讲透，公众号扩成文章，同一选题一稿两吃。","置顶"],
+[6,"material","定位","江湖见闻录 · 账号定位卡","作者「江湖见闻录」：AI师徒对话讲人性/人情世故，横屏30/60秒，大黄字标题。公众号「江湖见闻录」：读懂人性，看透财富。","常用"],
+[7,"topic","人性","他对你好，未必是真心","热情当真情，先看对方图什么怕什么。","待拍"],
+[8,"topic","人性","越是老实人，越容易被欺负","没有边界的善良抬高别人索取的胆子。","待拍"],
+[9,"topic","人性","你帮过的人，未必会感恩","恩情变成欠账，人就想先把债主推开。","待拍"],
+[10,"topic","人性","人翻脸，往往只在一瞬间","变的不是人，是利益和位置。","待拍"],
+[11,"topic","利益","没有永远的朋友，只有算得清的账","分钱分责退出先说清。","待拍"],
+[12,"topic","利益","免费的东西，最贵","算清要还的人情时间和主动权。","待拍"],
+[13,"topic","利益","你值多少钱，看你能解决什么问题","很忙≠不可替代。","待拍"],
+[14,"topic","利益","别和烂人争输赢，你输不起时间","先算值不值得占用精力。","待拍"],
+[15,"topic","人情世故","会说话的人，先给人留面子","真话给台阶。","待拍"],
+[16,"topic","人情世故","求人办事，先别急着开口","先判断关系时机。","待拍"],
+[17,"topic","人情世故","饭局上最怕的，不是不会喝酒","抢话探听不懂分寸才失分。","待拍"],
+[18,"topic","人情世故","关系再好，也别把话说满","承诺越满伤得越重。","待拍"],
+[19,"topic","认知","你赚不到认知以外的钱，也守不住","凭什么判断机会控制风险。","待拍"],
+[20,"topic","认知","越穷，越要先改一个习惯","逃避复盘只听顺耳话。","待拍"],
+[21,"topic","认知","高手做事，先想最坏的结果","失败谁承担损失多大。","待拍"],
+[22,"topic","认知","别用战术勤奋，掩盖战略懒惰","先回答值不值得做。","待拍"],
+[23,"topic","财富","有钱人买时间，穷人卖时间","算机会成本。","待拍"],
+[24,"topic","财富","第一桶金，靠的不是胆子大","先有现金流和可复制能力。","待拍"],
+[25,"topic","财富","钱要花在刀刃上，更要留一条退路","先留应急钱。","待拍"],
+[26,"topic","财富","真正的富贵，是有选择的权利","能拒绝烂事烂人才是底气。","待拍"],
+[27,"copy","标题公式","公式1 反常识断言+具体关系","例：《越是亲近的人，越不能什么都说》","已入库"],
+[28,"copy","标题公式","公式2 身份代入+痛点结果","例：《老实人吃亏，往往输在这句话上》","已入库"],
+[29,"copy","标题公式","公式3 师父一句提醒+悬念","例：《师父只说了一句，我再也不敢随便帮人》","已入库"],
+[30,"copy","标题公式","公式4 对比反差+利益冲突","例：《他帮你时是朋友，分钱时就变了脸》","已入库"],
+[31,"copy","标题公式","公式5 问题直击+认知颠覆","例：《为什么越努力，离钱反而越远？》","已入库"],
+[32,"script","模板","60秒师徒脚本模板","字段：选题一句话、核心观点/金句、徒弟的误解、师父点拨方式（讲故事/打比方/反问/亲身示范）。\n\n开场钩子0-3秒：徒弟「师父，__，是不是我做错了？」或师父「记住，__的人，最后都吃了亏」。\n冲突3-18秒：徒弟讲具体事，师父「你错不在好心，错在__」。\n冲突升级18-35秒：师父追问「你图的是什么？他图的是什么？」\n转折35-50秒：点破人性，徒弟恍然。\n金句收尾50-60秒：对仗金句+轻互动。\n\n要点：钩子3秒内出冲突词（吃亏/翻脸/后悔/别/千万）；每句台词≤15字；30秒版删冲突升级段（钩子0-3/冲突3-12/转折12-24/金句24-30）。\n自检：前3秒有冲突、徒弟说观众心里话、师父只点拨不说教、金句能单独转发。","常用"],
+[33,"storyboard","模板","分镜表模板（8镜·60秒）","列：镜号/时长/景别/画面/台词/提示词要点。\n1) 0-3s 中近景 徒弟急切入画\n2) 3-8s 双人中景 师父放下茶杯\n3) 8-15s 徒弟特写讲述\n4) 15-22s 师父近景轻笑摇头\n5) 22-32s 双人中景 师父指向道具，镜头推近\n6) 32-42s 徒弟近景 疑惑→恍然\n7) 42-52s 师父特写说金句（最稳一镜）\n8) 52-60s 全景收尾，留白1秒\n\n要点：一镜一句台词，单镜≤8秒；金句必须师父特写；提示词每镜写清人物一致性/场景/动作表情/光线色调；字幕区留画面下方五分之一；30秒版保留镜1,2,4,6,7,8。","常用"],
+[34,"review","模板","数据复盘清单（阈值参考）","阈值为起步参考，发满10条后用账号中位数替换，低于中位数30%算差：\n· 3秒留存<60% → 改钩子，结论先行\n· 完播率 60秒<25% / 30秒<35% → 砍段落，台词再短30%\n· 平均观看<时长40% → 看留存陡降处重写\n· 点赞率<2% → 金句更具体扎心\n· 评论率<0.3% → 结尾加提问\n· 收藏转发<0.5% → 金句做成可截图句\n· 主页访问<1% → 固定口头禅场景，强化系列感\n· 涨粉转化<0.2% → 结尾预告下集\n\n顺序：先留存完播，再记评论原话作下条钩子，最后收藏转发拆金句句式；每条只改一个变量；连续3条同类差就换选题类型。","常用"],
+[35,"script","人性·完整脚本","第一集《你帮过的人，未必会感恩》","钩子0-3秒：徒弟「师父，他把我拉黑了」师父「你帮过他多少？」\n冲突3-18秒：借钱、找工作、陪住院。「他欠你的太多了」「欠得多不该更感恩吗」「有些人，先恨债主」。\n升级18-35秒：「我从没催过他还」「你不催，他更难受。见你一次，矮一次。拉黑你，他就自由了」。\n转折35-50秒：「帮人前，先看人品。帮人可以，别养债。能还的，才叫人情」。\n金句50-60秒：「那不能还的呢？」「那是你在买教训。恩大成仇，别把好心借成债。」","待拍"],
+[36,"script","人性·完整脚本","第二集《越是老实人，越容易被欺负》","钩子0-3秒：徒弟「师父，我又被占便宜了」师父「你又没拒绝？」\n冲突3-18秒：「我怕伤了和气」「他怕伤你了吗？好说话，常被当好欺负」。\n升级18-35秒：「拒绝，不等于翻脸。这次不行，我没时间。说完不用解释太多」。\n转折35-50秒：「为边界生气的人，本就没把你当回事」。\n金句50-60秒：「善良要有牙。没边界的善良，只会喂大索取。」","待拍"],
+[37,"script","利益·完整脚本","第三集《免费的东西，最贵》","钩子0-3秒：徒弟「师父，有人免费带我赚钱」师父「他赚什么？」\n冲突3-18秒：「陌生人帮你，图什么？心善，不会催你交钱」。\n升级18-35秒：「他让我先交保证金」「免费的门，收费的路。催你快，怕你想明白」。\n转折35-50秒：「先问清三件事：谁付钱，钱去哪，亏了谁承担。答不上，就别碰」。\n金句50-60秒：「免费的东西，往往拿你当价钱。」","待拍"],
+[38,"script","示范案例","示范案例《借出去的是钱，试出来的是人》","选题：为什么借钱时是恩人，要钱时成仇人。\n金句：借钱之前先想清楚，这钱是准备要回来还是送出去；想不明白就别借。\n人物场景：师父六十多岁灰白长须深蓝长衫，徒弟二十五岁短发米色外套，老茶馆靠窗木桌暖黄灯光，横屏16:9。\n\n钩子0-3秒：徒弟推门「师父，我借他三万，他把我拉黑了！」\n冲突3-18秒：师父「钱借出去那天，你就该想到这一天」「你图他感激，他图你别催。你们图的，根本不是一回事」。\n升级18-35秒：师父倒茶「你帮他时他欠你情，你催他时他欠你钱。情能拖，钱一催，就成了仇」。\n转折35-50秒：徒弟「他躲的不是三万块，是欠我人情的他自己」师父「人最怕的不是欠钱，是天天看见债主」。\n金句50-60秒：师父看镜头「借钱之前先想清楚：这钱，你是准备要回来，还是准备送出去？想不明白，就别借」徒弟「能送的才借，不能送的，宁可不借」。\n结尾字幕卡：借出去的是钱，试出来的是人。你借出去的钱，要回来了吗？","常用"],
+[39,"storyboard","示范案例","示范分镜《借出去的是钱，试出来的是人》8镜","与示范脚本一一对应。提示词每镜要点：人物形象锁定、口型同步、下方五分之一字幕区、暖黄光、背景虚化。\n1) 0-3s 中近景 徒弟推门入画，手机攥手，师父右侧虚化\n2) 3-9s 双人中景 师父放茶杯，示意坐下\n3) 9-15s 徒弟特写 摊手讲述\n4) 15-22s 师父近景 摇头端杯\n5) 22-33s 双人中景 倒茶推镜\n6) 33-43s 徒弟近景 疑惑→恍然，师父画外音\n7) 43-54s 师父特写 直视镜头说金句，字幕逐句停留\n8) 54-60s 全景 徒弟倒茶行礼，渐暗出字幕卡\n\n示范说明：换选题只换台词和道具，人物场景景别顺序不变，系列感立住。","常用"],
+[40,"copy","多平台模板","多平台适配模板（五平台套用表）","先提炼3元素：冲突句（徒弟困惑）、金句（可截图）、站队问题（二选一）。\n\n抖音：标题「为什么+反常识？」20字内，前10字出冲突；简介金句+留白；标签3-5个 #人情世故 #人性 #师徒对话 #处世智慧 #江湖见闻录；置顶抛站队问题A/B投票。\n视频号：标题道理型陈述句少问句；简介60-100字完整道理，可当朋友圈文案转发；标签2-3个；置顶引导转发「这段话，送给总是心软的人」。\nB站：标题「【江湖见闻录】+议题化」带思辨；简介议题+观点提要+系列说明；标签5-8个；置顶开放讨论题。\nYouTube：标题关键词前置+具体问题，可加英文副标题；简介前两行写清主题方便搜索；标签8-12个中英文混合；置顶拉评论+预告下一集。\n小红书：标题情绪共鸣+数字感；简介当笔记写：共鸣开头+金句拆3点+互动结尾；标签5-8个；置顶引导收藏。\n\n速记：抖音冲突问句站队投票，视频号可转发道理文案，B站议题讨论，YouTube关键词搜索，小红书共鸣收藏。\n示例选题「帮了人却被记恨/恩太重变成债」，照此结构逐平台套。","常用"],
+[41,"inspiration","灵感","借钱给亲戚，亲戚没了钱也没了","借出去的不是钱，是最后的体面。","待拍"],
+[42,"inspiration","灵感","真正害你的不是敌人","是知道你所有底牌、又突然要分利益的人。","待拍"],
+[43,"inspiration","灵感","他对你好，是因为那时候你对他有用","人没变，位置变了。","待拍"],
+[44,"inspiration","灵感","酒桌抢买单不一定大方","散场默默叫车送你回家的才是真心。","待拍"],
+[45,"inspiration","灵感","穷时亲戚最多，富了仇人最多","穷时没什么可分，富了人人觉得有自己一份。","待拍"],
+[46,"inspiration","灵感","秘密说出口就不再是秘密","是别人手里的筹码。","待拍"],
+[47,"inspiration","灵感","三样不能赌","跟亲戚合伙、跟朋友借钱、跟熟人买房。","待拍"],
+[48,"inspiration","灵感","他不是变了，只是终于不用再装了","利益面前人品才显形。","待拍"],
+[49,"inspiration","灵感","领导为什么提拔会说话的","干活解决事，会说话解决人，决定去留的永远是人。","待拍"],
+[50,"inspiration","灵感","帮人帮到最后成了仇","江湖最贵的学费叫「我以为我们关系好」。","待拍"],
+[51,"video","拆解模板","爆款拆解表模板（六项+评分100）","基础信息：链接/标题、平台/账号/发布时间/时长、点赞/评论/收藏/转发、目标人群、核心主题、观众看完想做什么。\n\n拆解六项（每项记：记录什么/关键问题/可复用的点）：\n1) 封面标题：大字/原文/表情，第一眼看懂？有数字/反差/悬念？\n2) 钩子前3秒：原话/画面/字幕，为什么不划走？\n3) 冲突：人物/观念/现实与期待，观众站哪边？\n4) 转折：时间点，意外但合理？回收悬念？\n5) 金句：原句/时间，能单独传播？\n6) 评论区：热评前5、争议点、能变下条选题的评论。\n\n评分满分100：封面标题15、钩子20、冲突15、转折15、金句15、评论区20，各分高/中/低档。85-100重点拆结构可复用；70-84挑高分项学；50-69可能靠选题时机不必全模仿；50以下谨慎复用。\n\n结论区：爆的核心原因、最值得复用的3个点、不能照抄的点、换成我的账号怎么改、可延展的下一条选题、我的版本标题/前3秒。\n\n示例：《月薪5000我为什么不再乱买衣服了》总分84。公式：具体人群+反常数字+日常冲突+心理转折+一句金句+评论区晒经历。","常用"]
+];
+const HOTSPOTS=[
+["抖音","人民日报：“经济寒冬论”是流感病毒","12.0M","商业财经","https://feedmcp.com/tools/hot-search/douyin/"],
+["抖音","浙BA苍南81:77再胜宁波晋级","11.5M","文娱体育","https://feedmcp.com/tools/hot-search/douyin/"],
+["抖音","全国城市更新项目近4.8万个","11.1M","社会生活","https://feedmcp.com/tools/hot-search/douyin/"],
+["抖音","北民大四学生回应高速救火","11.1M","社会生活","https://feedmcp.com/tools/hot-search/douyin/"],
+["抖音","让AI给你写一封信","10.5M","AI数码科技","https://feedmcp.com/tools/hot-search/douyin/"],
+["抖音","喜欢的从来不是穿搭而是感觉","9.4M","情感教育","https://feedmcp.com/tools/hot-search/douyin/"],
+["抖音","俄乌节日停火正式启动","11.38M","社会生活","https://dataxapi.com/tools/hot-search/douyin/index-topics/"],
+["抖音","今晚24时油价将下调","11.06M","商业财经","https://dataxapi.com/tools/hot-search/douyin/index-topics/"],
+["抖音","2026年全年粮食收购量达4亿吨","11M","社会生活","https://dataxapi.com/tools/hot-search/douyin/index-topics/"],
+["抖音","杜兰特率火箭大胜76人","10.98M","文娱体育","https://dataxapi.com/tools/hot-search/douyin/index-topics/"],
+["抖音","新加坡巴士连撞45车 司机被击毙","10.41M","社会生活","https://dataxapi.com/tools/hot-search/douyin/index-topics/"],
+["快手","两办印发2027年双节工作通知","1347.8 万","社会生活","https://feedmcp.com/zh/tools/hot-search/kuaishou/"],
+["快手","高速救火大学生捐出奖金","1262.7 万","社会生活","https://feedmcp.com/zh/tools/hot-search/kuaishou/"],
+["快手","中国经济为世界注入稳定力量","1220.1 万","商业财经","https://feedmcp.com/zh/tools/hot-search/kuaishou/"],
+["快手","石谋军任黑龙江省政府党组书记","1198.8 万","社会生活","https://feedmcp.com/zh/tools/hot-search/kuaishou/"],
+["快手","公交车为何不按距离收费","1177.5 万","社会生活","https://feedmcp.com/zh/tools/hot-search/kuaishou/"],
+["微博","A股","1.2M","商业财经","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","1.5cm肺结节2年后确诊肺癌","1.1M","社会生活","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","城市更新让老百姓住得更舒心","1.1M","社会生活","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","京东2026年终奖公告","1.1M","商业财经","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","七旬老人贷款买880万保险无力续保","611.7K","社会生活","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","王者荣耀 梦江南无双皮肤","544.8K","文娱体育","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","美国孕妇吸毒后身体歪曲似丧尸","534.4K","社会生活","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","华为财经22岁女员工疑遭霸凌跳楼","501.9K","社会生活","https://feedmcp.com/tools/hot-search/weibo/2026-12-25/"],
+["微博","正午阳光","1420486","文娱体育","https://TiG000.github.io/2026/12/25/wb/"],
+["微博","卫健局介入15岁少年做CT摔落后身亡","1300521","社会生活","https://TiG000.github.io/2026/12/25/wb/"],
+["微博","青稚的信只有反思","903374","其他","https://TiG000.github.io/2026/12/25/wb/"],
+["微博","你跟你老公也没血脉关系","854083","情感教育","https://TiG000.github.io/2026/12/25/wb/"],
+["B站","喜羊羊与灰太狼全员出镜送祝福","1.8M","文娱体育","https://feedmcp.com/tools/hot-search/bilibili/"],
+["B站","影月月晒B站原神数据报告","1.3M","文娱体育","https://feedmcp.com/tools/hot-search/bilibili/"],
+["B站","国模如何突破算力封锁","630.4K","AI数码科技","https://feedmcp.com/tools/hot-search/bilibili/"],
+["B站","如何评价BLG与Diable签约","630.3K","文娱体育","https://feedmcp.com/tools/hot-search/bilibili/"],
+["B站","镇魂街项羽压制死神","629.2K","文娱体育","https://feedmcp.com/tools/hot-search/bilibili/"],
+["B站","鞠婧祎B站跨年晚会彩排","568.7K","文娱体育","https://feedmcp.com/tools/hot-search/bilibili/"],
+["B站","王者王昭君梦江南皮肤PV","541.7K","文娱体育","https://feedmcp.com/tools/hot-search/bilibili/"],
+["全网","马斯克：日本正在走向衰亡","949万","社会生活","https://news.goaita.com/?gapp=hot"],
+["全网","医院通报15岁少年做CT摔落后身亡","63.4万","社会生活","https://news.goaita.com/?gapp=hot"],
+["今日头条","今晚调油价 系年内第8次下降","1256.1万","商业财经","https://hot.leread.cn/2026-12-24-%e5%85%a8%e7%bd%91%e7%83%ad%e6%a6%9c/"],
+["百度","外交部：对日方判决强烈不满","","社会生活","https://hot.leread.cn/2026-12-24-%e5%85%a8%e7%bd%91%e7%83%ad%e6%a6%9c/"],
+["百度","人民日报评“心疼打工人”","","社会生活","https://hot.leread.cn/2026-12-24-%e5%85%a8%e7%bd%91%e7%83%ad%e6%a6%9c/"]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let hotspots=HOTSPOTS.map(h=>({platform:h[0],title:h[1],heat:h[2],category:h[3],url:h[4]}));
+let hotDate="2026-12-25",hotLive=false;
+const LS_KEY="jianghu_local_items_v1",AI_KEY="jianghu_ai_settings_v1";
+function localItems(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"[]")}catch(e){return[]}}
+function saveLocal(a){localStorage.setItem(LS_KEY,JSON.stringify(a))}
+function allItems(){
+ const base=ITEMS.map(a=>({id:a[0],kind:a[1],tag:a[2],title:a[3],body:a[4],status:a[5],local:false}));
+ return base.concat(localItems());
+}
+function catOf(it){
+ if(it.kind==="topic")return"topics";
+ if(it.kind==="script"||it.kind==="storyboard")return"scripts";
+ if(it.kind==="video"||(it.kind==="copy"&&it.tag==="标题公式"))return"viral";
+ if(it.kind==="inspiration")return"inspiration";
+ if(it.kind==="review")return"review";
+ return"material";
+}
+const TABS=[["home","全景大厅"],["hot","热点发现"],["topics","选题库"],["scripts","脚本库"],["viral","爆款库"],["inspiration","灵感卡片"],["review","复盘笔记"],["material","素材库"],["staff","8大数字员工"]];
+let curTab="home";
+const EMPLOYEES=[
+["选题员工","从人性/利益/人情世故/认知/财富五类出选题","你是「江湖见闻录」的选题员工。账号定位：AI师徒对话讲人性、利益、人情世故，横屏30/60秒。\n请按人性/利益/人情世故/认知/财富五类，每类给我4条选题，每条包含：标题（一句话冲突）、冲突点（一句）、结尾金句（一句）。标题参考公式：反常识断言+具体关系、身份代入+痛点结果、师父一句提醒+悬念、对比反差+利益冲突、问题直击+认知颠覆。\n我的需求："],
+["拆解员工","按六项+100分拆爆款视频",null,51],
+["脚本员工","60秒师徒脚本：钩子/冲突/升级/转折/金句",null,32],
+["分镜员工","8镜分镜表，一镜一句台词",null,33],
+["剪辑员工","剪辑检查清单","剪辑操作清单（60秒师徒片）：\n1) 前3秒钩子：冲突词字幕放大，徒弟急切入画，不留黑场。\n2) 节奏：每句台词一个镜头，单镜≤8秒，停顿只留金句前0.5秒。\n3) 字幕：大黄字标题置顶；正文字幕在画面下方五分之一，逐句出现，金句单独停留2秒。\n4) 声音：对白清晰优先，背景音乐压低到人声下，环境音（茶馆/雨声）垫底。\n5) 转场：硬切为主，金句镜推近，结尾全景渐暗+字幕卡留白1秒。\n6) 导出：横屏16:9，1080p；封面截师父特写+大字标题。\n7) 自检：静音看一遍能看懂冲突；只听声音能听懂金句。\n我的需求（把脚本发给我，我按此清单给剪辑点）："],
+["配音包装员工","配音、标题、封面、简介包装","配音包装清单：\n1) 配音：师父沉稳低声、语速慢，金句加重停顿；徒弟年轻急切，语速快。台词每句≤15字，长句拆短。\n2) 标题：20字内，前10字出冲突词（吃亏/翻脸/后悔/别/千万），套标题公式五选一。\n3) 封面：师父特写占右半，大黄字标题左半，两行内，字要大到小图能读。\n4) 简介：金句一句+留白提问，标签3-5个：#人情世故 #人性 #师徒对话 #江湖见闻录。\n5) 置顶评论：站队二选一问题，引导评论区投票。\n我的需求："],
+["多平台适配员工","抖音/视频号/B站/YouTube/小红书五平台套用",null,40],
+["复盘员工","按阈值清单复盘数据，只改一个变量",null,34]
+];
+function empTemplate(e){
+ if(e[3]){const it=allItems().find(x=>x.id===e[3]);return it?it.body:""}
+ return e[2]||"";
+}
+function matchQ(text){const q=$("#q").value.trim();return !q||text.toLowerCase().includes(q.toLowerCase())}
+function itemCard(it){
+ return `<div class="card" data-open="${it.id}" data-local="${it.local?1:0}"><span class="tag">${esc(it.tag)}</span><span class="tag">${esc(it.status||"")}</span>${it.local?'<span class="tag">本机新增</span>':""}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></div>`;
+}
+function hotRow(h,i){
+ return `<div class="hot"><span class="rank">${i+1}</span><span class="plat">${esc(h.platform)}</span><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a><span class="heat">${esc(h.heat)}${h.category?" · "+esc(h.category):""}</span></div>`;
+}
+function render(){
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===curTab));
+ const main=$("#main"),items=allItems();
+ if(curTab==="home"){
+  const counts={topics:0,scripts:0,viral:0,inspiration:0,review:0,material:0};
+  items.forEach(it=>counts[catOf(it)]++);
+  const cats={};hotspots.forEach(h=>{if(h.category)cats[h.category]=(cats[h.category]||0)+1});
+  const max=Math.max(1,...Object.values(cats));
+  main.innerHTML=`<div class="grid">
+   <div class="card numcard"><div class="num">${items.length}</div><div class="lbl">内容库总条数</div></div>
+   <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">选题</div></div>
+   <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">脚本与分镜</div></div>
+   <div class="card numcard"><div class="num">${hotspots.length}</div><div class="lbl">热点（${hotLive?"实时抓取":"缓存 "+hotDate}）</div></div>
+   <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">灵感卡片</div></div>
+   <div class="card numcard"><div class="num">8</div><div class="lbl">数字员工</div></div></div>
+   <h2 class="sec">今日热点 TOP8</h2><div id="hotMsg" style="color:#a99a7d;font-size:13px;margin-bottom:8px"></div>
+   ${hotspots.slice(0,8).map(hotRow).join("")}
+   <button class="btn" id="refreshHot">刷新热点</button>
+   <h2 class="sec">行业热度（按热点分类计数）</h2>
+   ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span class="name">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div><span>${v}</span></div>`).join("")}
+   <h2 class="sec">8大数字员工</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
+  bindCards();const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
+  return;
+ }
+ if(curTab==="hot"){
+  const list=hotspots.filter(h=>matchQ(h.platform+h.title+h.category));
+  main.innerHTML=`<h2 class="sec">热点发现（${hotLive?"实时抓取":"缓存数据 · "+hotDate}，共${hotspots.length}条）</h2>
+  <div id="hotMsg" style="color:#a99a7d;font-size:13px;margin-bottom:8px"></div>
+  <button class="btn" id="refreshHot" style="margin-bottom:12px">刷新热点</button>
+  ${list.length?list.map(hotRow).join(""):'<div class="empty">没有匹配的热点</div>'}`;
+  $("#refreshHot").onclick=()=>refreshHotspots(true);return;
+ }
+ if(curTab==="staff"){
+  main.innerHTML=`<h2 class="sec">8大数字员工</h2><p style="color:#a99a7d;margin-bottom:12px">点开任一员工：可复制模板，也可填自己的 API Key 直接 AI 生成（Key 只存本机浏览器，不上传）。</p>
+  <div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
+  bindCards();return;
+ }
+ const kindMap={inspiration:"inspiration",review:"review",material:"material"};
+ const list=items.filter(it=>catOf(it)===curTab&&matchQ(it.title+it.body+it.tag));
+ const canAdd=["inspiration","review","material"].includes(curTab);
+ main.innerHTML=`<h2 class="sec">${TABS.find(t=>t[0]===curTab)[1]}（${list.length}条）</h2>
+ ${canAdd?`<button class="btn" id="addBtn">＋ 新增（存本机浏览器）</button>
+ <div class="addform" id="addForm"><input id="addTitle" placeholder="标题"><textarea id="addBody" rows="4" placeholder="正文"></textarea>
+ <div><button class="btn" id="addSave">保存</button> <button class="btn" id="addCancel">取消</button></div></div>`:""}
+ <div class="grid" style="margin-top:14px">${list.length?list.map(itemCard).join(""):'<div class="empty">没有匹配内容</div>'}</div>`;
+ bindCards();
+ if(canAdd){
+  $("#addBtn").onclick=()=>{$("#addForm").style.display="flex"};
+  $("#addCancel").onclick=()=>{$("#addForm").style.display="none"};
+  $("#addSave").onclick=()=>{
+   const t=$("#addTitle").value.trim(),b=$("#addBody").value.trim();
+   if(!t){alert("先填标题");return}
+   const a=localItems();a.unshift({id:Date.now(),kind:kindMap[curTab],tag:"本机新增",title:t,body:b,status:"本地",local:true});
+   saveLocal(a);render();
+  };
+ }
+}
+function bindCards(){
+ document.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>{
+  const id=+c.dataset.open,loc=c.dataset.local==="1";
+  const it=allItems().find(x=>x.id===id&&!!x.local===loc);if(it)openItem(it);
+ });
+ document.querySelectorAll("[data-emp]").forEach(c=>c.onclick=()=>openEmployee(+c.dataset.emp));
+}
+let curCopy="";
+function openModal(title,tag,body,extraHtml){
+ $("#mTitle").textContent=title;$("#mTag").innerHTML=tag?`<span class="tag">${esc(tag)}</span>`:"";
+ $("#mBody").textContent=body;curCopy=body;
+ let ex=$("#mExtra");if(!ex){ex=document.createElement("div");ex.id="mExtra";$(".sheet .ops").before(ex)}
+ ex.innerHTML=extraHtml||"";
+ $("#modal").classList.add("open");
+}
+function openItem(it){
+ const del=it.local?`<button class="btn" id="mDel">删除这条（本机）</button>`:"";
+ openModal(it.title,it.tag+" · "+(it.status||""),it.body,del?`<div style="margin-top:14px">${del}</div>`:"");
+ const d=$("#mDel");if(d)d.onclick=()=>{saveLocal(localItems().filter(x=>x.id!==it.id));$("#modal").classList.remove("open");render()};
+}
+function aiSettings(){try{return Object.assign({base:"https://api.deepseek.com/v1",model:"deepseek-chat",key:""},JSON.parse(localStorage.getItem(AI_KEY)||"{}"))}catch(e){return{base:"https://api.deepseek.com/v1",model:"deepseek-chat",key:""}}}
+function openEmployee(i){
+ const e=EMPLOYEES[i],tpl=empTemplate(e),s=aiSettings();
+ const extra=`<div style="margin-top:18px;border-top:1px solid #3a2f1c;padding-top:14px">
+ <h3 style="font-size:17px">AI生成（自带Key）</h3>
+ <p style="font-size:13px;color:#a99a7d">API Key 只存本机浏览器（localStorage），不上传到任何服务器；生成请求由你的浏览器直接发给所填 API 地址。没有 Key 可去 <a href="https://platform.deepseek.com" target="_blank" rel="noopener">DeepSeek 开放平台</a> 注册获取。</p>
+ <div class="addform" style="display:flex;border:none;padding:0">
+ <label style="font-size:13px;color:#a99a7d">API地址</label><input id="aiBase" value="${esc(s.base)}">
+ <label style="font-size:13px;color:#a99a7d">模型</label><input id="aiModel" value="${esc(s.model)}">
+ <label style="font-size:13px;color:#a99a7d">API Key</label><input id="aiKey" type="password" value="${esc(s.key)}" placeholder="sk-…">
+ <label style="font-size:13px;color:#a99a7d">你的需求（会连同上方模板一起发给AI）</label>
+ <textarea id="aiReq" rows="3" placeholder="例如：给我一条关于借钱的60秒师徒脚本"></textarea>
+ <div><button class="btn" id="aiGo">AI生成</button></div>
+ <div id="aiMsg" style="font-size:14px;color:#d8c9a3"></div>
+ <pre id="aiOut" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+ <div id="aiOps" style="display:none;gap:8px"><button class="btn" id="aiCopy">复制结果</button><button class="btn" id="aiSave">存入本地素材库</button></div>
+ </div></div>`;
+ openModal(e[0],e[1],tpl,extra);
+ $("#aiGo").onclick=async()=>{
+  const base=$("#aiBase").value.trim().replace(/\/+$/,""),model=$("#aiModel").value.trim(),key=$("#aiKey").value.trim(),req=$("#aiReq").value.trim();
+  localStorage.setItem(AI_KEY,JSON.stringify({base,model,key}));
+  const msg=$("#aiMsg"),out=$("#aiOut");
+  if(!key){msg.innerHTML='先填 API Key 才能生成。没有 Key 去 <a href="https://platform.deepseek.com" target="_blank" rel="noopener">DeepSeek 开放平台</a> 注册获取，填进来只存本机。';return}
+  if(!req){msg.textContent="先写你的需求。";return}
+  msg.textContent="生成中…";out.textContent="";$("#aiOps").style.display="none";
+  try{
+   const r=await fetch(base+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+    body:JSON.stringify({model,messages:[{role:"system",content:"你是「江湖见闻录」创作指挥中心的"+e[0]+"。账号：AI师徒对话讲人性、利益、人情世故，口号「读懂人性，看透财富」。严格按模板结构产出，中文，台词短句。\n模板如下：\n"+tpl},{role:"user",content:req}]})});
+   const data=await r.json().catch(()=>null);
+   if(!r.ok){const m=data&&data.error&&data.error.message?data.error.message:("HTTP "+r.status);throw new Error(m)}
+   const text=data&&data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:"";
+   if(!text)throw new Error("接口返回为空，请检查模型名是否正确");
+   out.textContent=text;msg.textContent="生成完成。";$("#aiOps").style.display="flex";
+   $("#aiCopy").onclick=()=>copyText(text);
+   $("#aiSave").onclick=()=>{const a=localItems();a.unshift({id:Date.now(),kind:"material",tag:e[0]+"生成",title:req.slice(0,40),body:text,status:"本地",local:true});saveLocal(a);msg.textContent="已存入本地素材库（本机浏览器）。"};
+  }catch(err){
+   msg.textContent="生成失败："+(err&&err.message?err.message:err)+"。常见原因：Key 不对、余额不足、API地址或模型名写错、网络或跨域拦截。可先复制上方模板到任意AI工具使用。";
+  }
+ };
+}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);alert("已复制")}
+ catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("已复制")}
+}
+$("#mCopy").onclick=()=>copyText(curCopy);
+$("#mClose").onclick=()=>$("#modal").classList.remove("open");
+$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("open")};
+const HOT_SOURCES=[["抖音","https://feedmcp.com/tools/hot-search/douyin/"],["微博","https://feedmcp.com/tools/hot-search/weibo/"],["B站","https://feedmcp.com/tools/hot-search/bilibili/"],["快手","https://feedmcp.com/zh/tools/hot-search/kuaishou/"]];
+async function refreshHotspots(manual){
+ const msg=$("#hotMsg");
+ if(msg)msg.textContent="正在尝试抓取公开热榜…";
+ const got=[];
+ for(const [plat,url] of HOT_SOURCES){
+  try{
+   const r=await fetch(url,{headers:{"Accept":"text/html"}});
+   if(!r.ok)continue;
+   const html=await r.text();
+   const doc=new DOMParser().parseFromString(html,"text/html");
+   doc.querySelectorAll("table tr").forEach(tr=>{
+    const td=tr.querySelectorAll("td");if(td.length<2)return;
+    const title=(td[1].textContent||"").trim().replace(/置顶$/,"").trim();
+    const heat=td[2]?(td[2].textContent||"").trim():"";
+    if(title&&title.length>1&&got.length<60)got.push({platform:plat,title,heat,category:"",url});
+   });
+  }catch(e){/* CORS或网络失败，静默回退 */}
+ }
+ if(got.length>=8){
+  hotspots=got.slice(0,40);hotLive=true;hotDate=new Date().toISOString().slice(0,10);
+  render();const m=$("#hotMsg");if(m)m.textContent="已刷新：实时抓取公开热榜 "+hotspots.length+" 条（"+hotDate+"）。";
+ }else{
+  if(manual||msg){render();const m=$("#hotMsg");if(m)m.textContent="刷新失败（公开接口需Key或跨域拦截），已显示缓存数据（"+hotDate+"，"+hotspots.length+"条）。";}
+ }
+}
+const KEYWORDS=["人性","利益","人情世故","师徒对话","认知","财富","情感","职场"];
+let engine="douyin";
+const ENGINES={douyin:["抖音","https://www.douyin.com/search/"],bilibili:["B站","https://search.bilibili.com/all?keyword="],baidu:["百度","https://www.baidu.com/s?wd="]};
+$("#chips").innerHTML=KEYWORDS.map(k=>`<button class="chip" data-kw="${k}">${k}</button>`).join("");
+$("#engines").innerHTML=Object.entries(ENGINES).map(([k,v])=>`<button class="chip" data-eng="${k}" style="${k===engine?"background:#e8c476;color:#1a1409":""}">搜：${v[0]}</button>`).join("");
+document.querySelectorAll("[data-kw]").forEach(c=>c.onclick=()=>{
+ const kw=c.dataset.kw;window.open(ENGINES[engine][1]+encodeURIComponent(kw),"_blank","noopener");
+});
+document.querySelectorAll("[data-eng]").forEach(c=>c.onclick=()=>{
+ engine=c.dataset.eng;
+ document.querySelectorAll("[data-eng]").forEach(x=>x.style.cssText=x.dataset.eng===engine?"background:#e8c476;color:#1a1409":"");
+});
+$("#tabs").innerHTML=TABS.map(t=>`<button data-tab="${t[0]}">${t[1]}</button>`).join("");
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{curTab=b.dataset.tab;render()});
+$("#q").addEventListener("input",render);
+render();
+refreshHotspots(false);
+</script>
+</body>
+</html>
