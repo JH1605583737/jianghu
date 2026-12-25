@@ -425,6 +425,8 @@ function allItems(){
  return base.concat(localItems());
 }
 function catOf(it){
+ if(it.tag==="灵感")return"viral";
+ if(it.tag==="标题公式"||it.tag==="多平台模板"||it.tag==="拆解模板"||it.tag==="模板")return"scripts";
  if(it.kind==="topic")return"topics";
  if(it.kind==="script"||it.kind==="storyboard")return"scripts";
  if(it.kind==="video"||(it.kind==="copy"&&it.tag==="标题公式"))return"viral";
@@ -623,7 +625,7 @@ function doSearch(){const kw=$("#q").value.trim();if(!kw){$("#q").focus();return
 $("#goSearch").onclick=doSearch;
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 </script>
-<nav class="bottomnav"><button data-go="home">主页</button><button data-go="hot">热点</button><button data-go="staff">AI工具</button><a href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">关注</a></nav>
+<nav class="bottomnav"><button data-go="home">主页</button><button data-go="topics">每日选题</button><button data-go="staff">AI工具</button><a href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">关注</a></nav>
 <button id="tipBtn" style="position:fixed;right:18px;bottom:86px;z-index:99;background:#b5462f;color:#fff;border:none;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(60,45,20,.3)">🍵 请我喝杯茶</button>
 <div id="tipModal" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(30,25,18,.72);align-items:center;justify-content:center;padding:18px">
 <div style="background:#fffdf7;border-radius:20px;padding:22px;max-width:640px;width:100%;text-align:center;max-height:92vh;overflow:auto">
