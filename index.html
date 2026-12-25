@@ -434,7 +434,7 @@ function catOf(it){
  if(it.kind==="review")return"review";
  return"material";
 }
-const TABS=[["home","首页"],["articles","公众号文章"],["inspiration","答疑精选"],["staff","AI工具"]];
+const TABS=[["home","首页"],["articles","公众号文章"],["course","课程介绍"],["inspiration","答疑精选"],["staff","AI工具"]];
 let curTab="home";
 const EMPLOYEES=[
 ["一键出片包","填个主题，一次出选题+脚本+分镜+标题全套","你是「江湖见闻录」的AI助手。账号定位：AI师徒对话讲人性、利益、人情世故，横屏60秒。\n我给你一个主题，你一次输出全套：\n1) 爆款标题3个（20字内，前10字出冲突词）\n2) 60秒师徒脚本：钩子0-3秒/冲突3-18/升级18-35/转折35-50/金句50-60，每句台词≤15字，标明师父/徒弟\n3) 8镜分镜表：镜号/时长/画面/台词/机位\n4) 封面大字文案（两行内）\n5) 简介+3-5个标签+置顶评论站队问题\n我的主题："],
@@ -487,6 +487,10 @@ function render(){
  }
  if(curTab==="articles"){
   main.innerHTML=`<h2 class="sec">公众号文章</h2><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/7xvB1KzLNtoV8H3JZeRaIg" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">社群</span><h3>狼途腾思维成长社群</h3><p>点开加入社群</p></a><a class="card" href="https://mp.weixin.qq.com/s/0kbfxBnaIjzWN3bEpVpHVA" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">公众号</span><h3>江湖见闻录合集</h3><p>点开阅读全部文章</p></a><a class="card" href="https://mp.weixin.qq.com/s/ABV9LfirRugJ2t28GESHmQ" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">战绩</span><h3>废了10个抖音号后，我靠 AI 视频一个月涨了30万粉</h3><p>点开阅读</p></a></div><p style="color:#8d8471;margin-top:14px">更多文章陆续同步中。想看哪篇、想聊哪个难题，加微信 JH1605583737。</p>`;
+  return;
+ }
+ if(curTab==="course"){
+  main.innerHTML=`<h2 class="sec">课程介绍</h2><div class="grid"><a class="card" href="course.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">课程</span><h3>江湖AI课程介绍（学习的请看）</h3><p>点开查看课程介绍</p></a></div><p style="color:#8d8471;margin-top:14px">想报名或咨询，加微信 JH1605583737。</p>`;
   return;
  }
  if(curTab==="staff"){
