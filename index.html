@@ -298,7 +298,7 @@ body{background-image:linear-gradient(rgba(243,236,220,.88),rgba(243,236,220,.94
 <div style="font-size:14px;color:#8d8471;margin-top:4px" id="giftTip">加微信领取 · 点这里复制微信号</div></div>
 <script>document.getElementById("gift").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");document.getElementById("giftTip").textContent="微信号已复制，去微信添加领取";};</script></section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 6px">
 <div class="gcard" data-tab="articles"><h3>我的故事</h3><p>江湖见闻录全部文章，点开阅读</p></div><div class="gcard" data-tab="inspiration"><b>答疑精选</b><span>职场人情难题的真实问答</span></div>
-<div class="gcard" data-tab="staff"><b>AI工具</b><span>填个主题，AI直接给你出脚本和分镜</span></div>
+<div class="gcard" data-tab="staff"><b>AI工具</b><span>实测能打开的AI工具，点开就能用</span></div>
 </div>
 <script>document.querySelectorAll(".gcard").forEach(function(c){c.onclick=function(){var b=document.querySelector('nav.tabs button[data-tab="'+c.dataset.tab+'"]');if(b){b.click();b.scrollIntoView({behavior:"smooth",block:"start"});}}});</script>
    
@@ -498,8 +498,7 @@ function render(){
   return;
  }
  if(curTab==="staff"){
-  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">填上主题，AI 直接生成脚本和分镜，点开就能用。</p><div class="grid" style="margin-bottom:14px"><a class="card" href="ai-tools.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>大模型工具大全</h3><p>点开直接看</p></a></div>
-  `;
+  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">我实测能打开的工具，点开就能用。</p><div class="grid" style="margin-bottom:14px"><a class="card" href="ai-tools.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>大模型工具大全</h3><p>点开直接看</p></a><a class="card" href="https://jimeng.jianying.com/" target="_blank" rel="noopener" style="text-decoration:none"><h3>即梦AI</h3><p>文字生图/生视频</p></a><a class="card" href="https://klingai.kuaishou.com/" target="_blank" rel="noopener" style="text-decoration:none"><h3>可灵AI</h3><p>文生视频</p></a><a class="card" href="https://hailuoai.com/video" target="_blank" rel="noopener" style="text-decoration:none"><h3>海螺AI</h3><p>视频生成</p></a><a class="card" href="https://chat.deepseek.com/" target="_blank" rel="noopener" style="text-decoration:none"><h3>DeepSeek</h3><p>深度推理/写脚本</p></a><a class="card" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener" style="text-decoration:none"><h3>Kimi</h3><p>长文本处理</p></a><a class="card" href="https://www.doubao.com/" target="_blank" rel="noopener" style="text-decoration:none"><h3>豆包</h3><p>日常问答/文案</p></a><a class="card" href="https://copypilot.cc/" target="_blank" rel="noopener" style="text-decoration:none"><h3>CopyPilot</h3><p>视频文案提取</p></a><a class="card" href="https://imagetoprompt.org/" target="_blank" rel="noopener" style="text-decoration:none"><h3>图片反推提示词</h3><p>看图出提示词</p></a></div>`;
   bindCards();return;
  }
  const kindMap={inspiration:"inspiration",review:"review",material:"material"};
