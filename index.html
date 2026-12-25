@@ -296,7 +296,7 @@ body{background-image:linear-gradient(rgba(243,236,220,.88),rgba(243,236,220,.94
 <div style="font-size:19px;font-weight:800;color:#b5462f">🎁 粉丝见面礼</div>
 <div style="font-size:17px;color:#2b2620;margin-top:4px">《职场秘籍＋人情世故笔记》＋《江湖见闻录随笔合集》免费领</div>
 <div style="font-size:14px;color:#8d8471;margin-top:4px" id="giftTip">加微信领取 · 点这里复制微信号</div></div>
-<script>document.getElementById("gift").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");document.getElementById("giftTip").textContent="微信号已复制，去微信添加领取";};</script></section><div class="card" style="margin:14px 0;cursor:pointer" onclick="goTab('info')"><h3>每日一个信息差</h3><p>2026-12-25 · PixVerse V7能一次生成60秒带声音视频，免费版可先试。点开看全部</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 6px">
+<script>document.getElementById("gift").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");document.getElementById("giftTip").textContent="微信号已复制，去微信添加领取";};</script></section><div class="card" style="margin:14px 0;cursor:pointer" onclick="goTab('info')"><h3>每日一个AI信息差</h3><p>2026-12-25 · PixVerse V7能一次生成60秒带声音视频，免费版可先试。点开看全部</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 6px">
 <div class="gcard" data-tab="articles"><b>我的故事</b><span>废了10个号涨30万粉、穷二代闯荡经历，都在这</span></div><div class="gcard" data-tab="inspiration"><b>答疑精选</b><span>借钱、占便宜、抢功劳，3000+难题里挑的真问答</span></div>
 <div class="gcard" data-tab="course"><b>课程介绍</b><span>江湖AI课程，点开看学什么、怎么学</span></div><div class="gcard" data-tab="free"><b>免费资料</b><span>提示词、起号要点、精选工具，免费拿</span></div><div class="gcard" data-tab="staff"><b>AI工具</b><span>国内外AI工具，点开就能用</span></div>
 </div>
@@ -434,7 +434,7 @@ function catOf(it){
  if(it.kind==="review")return"review";
  return"material";
 }
-const TABS=[["home","首页"],["articles","我的故事"],["course","课程介绍"],["inspiration","答疑精选"],["free","免费资料"],["staff","AI工具"],["info","每日一个信息差"]];
+const TABS=[["home","首页"],["articles","我的故事"],["course","课程介绍"],["inspiration","答疑精选"],["free","免费资料"],["staff","AI工具"],["info","每日一个AI信息差"]];
 let curTab="home";
 const EMPLOYEES=[
 ["一键出片包","填个主题，一次出选题+脚本+分镜+标题全套","你是「江湖见闻录」的AI助手。账号定位：AI师徒对话讲人性、利益、人情世故，横屏60秒。\n我给你一个主题，你一次输出全套：\n1) 爆款标题3个（20字内，前10字出冲突词）\n2) 60秒师徒脚本：钩子0-3秒/冲突3-18/升级18-35/转折35-50/金句50-60，每句台词≤15字，标明师父/徒弟\n3) 8镜分镜表：镜号/时长/画面/台词/机位\n4) 封面大字文案（两行内）\n5) 简介+3-5个标签+置顶评论站队问题\n我的主题："],
@@ -491,7 +491,7 @@ function render(){
   return;
  }
  if(curTab==="info"){
-  main.innerHTML=`<h2 class="sec">每日一个信息差</h2><p style="color:#8d8471;margin-bottom:12px">每天一条，AI工具、平台新规、免费机会、避坑提醒。</p><div class="grid"><div class="card"><h3>2026-12-25 · PixVerse V7：一次60秒带声音</h3><p>最新版能一次生成最长60秒、带原生声音的视频，还能带多张参考图。免费版有水印，先试效果再决定付不付费。来源：stackinfive.com/week-in-five/2026-12-25</p></div><div class="card"><h3>免费工具先跑通再付费</h3><p>新工具先看有没有免费额度，跑通一条完整流程再考虑订阅，别一上来就买年费。</p></div></div>`;
+  main.innerHTML=`<h2 class="sec">每日一个AI信息差</h2><p style="color:#8d8471;margin-bottom:12px">每天一条，AI工具、平台新规、免费机会、避坑提醒。</p><div class="grid"><div class="card"><h3>2026-12-25 · PixVerse V7：一次60秒带声音</h3><p>最新版能一次生成最长60秒、带原生声音的视频，还能带多张参考图。免费版有水印，先试效果再决定付不付费。来源：stackinfive.com/week-in-five/2026-12-25</p></div><div class="card"><h3>免费工具先跑通再付费</h3><p>新工具先看有没有免费额度，跑通一条完整流程再考虑订阅，别一上来就买年费。</p></div></div>`;
   return;
  }
  if(curTab==="staff"){
