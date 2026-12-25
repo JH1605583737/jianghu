@@ -392,7 +392,7 @@ async function refreshHotspots(manual){
 }
 const KEYWORDS=["人性","利益","人情世故","认知","财富","情感","职场"];
 let engine="douyin";
-const ENGINES={douyin:["抖音","https://www.douyin.com/search/"],bilibili:["B站","https://search.bilibili.com/all?keyword="],baidu:["百度","https://www.baidu.com/s?wd="]};
+const ENGINES={douyin:["抖音","https://www.douyin.com/search/"],xiaohongshu:["小红书","https://www.xiaohongshu.com/search_result?keyword="],bilibili:["B站","https://search.bilibili.com/all?keyword="],kuaishou:["快手","https://www.kuaishou.com/search/video?searchKey="],zhihu:["知乎","https://www.zhihu.com/search?q="],weibo:["微博","https://s.weibo.com/weibo?q="],baidu:["百度","https://www.baidu.com/s?wd="]};
 $("#chips").innerHTML=KEYWORDS.map(k=>`<button class="chip" data-kw="${k}">${k}</button>`).join("");
 $("#engines").innerHTML=Object.entries(ENGINES).map(([k,v])=>`<button class="chip" data-eng="${k}" style="${k===engine?"background:#e8c476;color:#1a1409":""}">搜：${v[0]}</button>`).join("");
 document.querySelectorAll("[data-kw]").forEach(c=>c.onclick=()=>{
