@@ -624,7 +624,7 @@ function doSearch(){const kw=$("#q").value.trim();if(!kw){$("#q").focus();return
 $("#goSearch").onclick=doSearch;
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 </script>
-<nav class="bottomnav"><button data-go="home">主页</button><button data-go="topics">每日选题</button><button data-go="staff">AI工具</button><a href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">关注</a></nav>
+<nav class="bottomnav"><button onclick="goTab('home')">首页</button><button onclick="goTab('topics')">每日选题</button><button onclick="goTab('staff')">AI工具</button><button onclick="copyWx(this)">学习咨询</button></nav>
 <button id="tipBtn" style="position:fixed;right:18px;bottom:86px;z-index:99;background:#b5462f;color:#fff;border:none;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(60,45,20,.3)">🍵 请我喝杯茶</button>
 <div id="tipModal" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(30,25,18,.72);align-items:center;justify-content:center;padding:18px">
 <div style="background:#fffdf7;border-radius:20px;padding:22px;max-width:640px;width:100%;text-align:center;max-height:92vh;overflow:auto">
@@ -636,5 +636,5 @@ $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 </div>
 <button id="tipClose" style="margin-top:16px;background:#2b2620;color:#fff;border:none;border-radius:999px;padding:10px 34px;font-size:15px;cursor:pointer">关闭</button>
 </div></div>
-<script>var tm=document.getElementById("tipModal");document.getElementById("tipBtn").onclick=function(){tm.style.display="flex"};document.getElementById("tipClose").onclick=function(){tm.style.display="none"};tm.onclick=function(e){if(e.target===tm)tm.style.display="none"};</script></body>
+<script>var tm=document.getElementById("tipModal");document.getElementById("tipBtn").onclick=function(){tm.style.display="flex"};document.getElementById("tipClose").onclick=function(){tm.style.display="none"};tm.onclick=function(e){if(e.target===tm)tm.style.display="none"};</script><script>function copyWx(b){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");var o=b.textContent;b.textContent="已复制微信号";setTimeout(function(){b.textContent=o},1800)}function goTab(t){curTab=t;render();window.scrollTo({top:0,behavior:"smooth"})}</script></body>
 </html>
