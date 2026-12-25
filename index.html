@@ -363,7 +363,7 @@ async function refreshHotspots(manual){
   if(manual||msg){render();const m=$("#hotMsg");if(m)m.textContent="刷新失败（公开接口需Key或跨域拦截），已显示缓存数据（"+hotDate+"，"+hotspots.length+"条）。";}
  }
 }
-const KEYWORDS=["人性","利益","人情世故","师徒对话","认知","财富","情感","职场"];
+const KEYWORDS=["人性","利益","人情世故","认知","财富","情感","职场"];
 let engine="douyin";
 const ENGINES={douyin:["抖音","https://www.douyin.com/search/"],bilibili:["B站","https://search.bilibili.com/all?keyword="],baidu:["百度","https://www.baidu.com/s?wd="]};
 $("#chips").innerHTML=KEYWORDS.map(k=>`<button class="chip" data-kw="${k}">${k}</button>`).join("");
