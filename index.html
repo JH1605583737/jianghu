@@ -434,7 +434,7 @@ function catOf(it){
  if(it.kind==="review")return"review";
  return"material";
 }
-const TABS=[["home","首页"],["articles","我的故事"],["course","课程介绍"],["inspiration","答疑精选"],["free","免费资料"],["staff","AI工具"],["info","每日一个AI信息差"],["ops","运营干货"]];
+const TABS=[["home","首页"],["articles","我的故事"],["course","课程介绍"],["inspiration","答疑精选"],["free","免费资料"],["staff","AI工具"],["info","每日一个AI信息差"],["ops","干货必看"]];
 let curTab="home";
 const EMPLOYEES=[
 ["一键出片包","填个主题，一次出选题+脚本+分镜+标题全套","你是「江湖见闻录」的AI助手。账号定位：AI师徒对话讲人性、利益、人情世故，横屏60秒。\n我给你一个主题，你一次输出全套：\n1) 爆款标题3个（20字内，前10字出冲突词）\n2) 60秒师徒脚本：钩子0-3秒/冲突3-18/升级18-35/转折35-50/金句50-60，每句台词≤15字，标明师父/徒弟\n3) 8镜分镜表：镜号/时长/画面/台词/机位\n4) 封面大字文案（两行内）\n5) 简介+3-5个标签+置顶评论站队问题\n我的主题："],
@@ -495,7 +495,7 @@ function render(){
   return;
  }
  if(curTab==="ops"){
-  main.innerHTML=`<h2 class="sec">运营干货</h2><p style="color:#8d8471;margin-bottom:12px">自媒体运营的底层逻辑，课程里讲得更细。</p><div class="grid"><div class="card"><h3>做内容的底层逻辑：别太自我</h3><p>没流量往往不是内容差，是太自我。观众只问一句：这跟我有什么关系？把我想说什么，换成观众想听什么。</p></div><a class="card" href="qihao.html" style="text-decoration:none"><h3>抖音起号要点</h3><p>定位、内容、节奏，点开直接看</p></a></div>`;
+  main.innerHTML=`<h2 class="sec">干货必看</h2><p style="color:#8d8471;margin-bottom:12px">自媒体运营的底层逻辑，课程里讲得更细。</p><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/wRa4z7b6nVHdgI4_zYEzPw" target="_blank" rel="noopener" style="text-decoration:none"><h3>干货文章</h3><p>点开阅读</p></a><div class="card"><h3>做内容的底层逻辑：别太自我</h3><p>没流量往往不是内容差，是太自我。观众只问一句：这跟我有什么关系？把我想说什么，换成观众想听什么。</p></div><a class="card" href="qihao.html" style="text-decoration:none"><h3>抖音起号要点</h3><p>定位、内容、节奏，点开直接看</p></a></div>`;
   return;
  }
  if(curTab==="staff"){
