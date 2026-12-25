@@ -466,14 +466,7 @@ function render(){
   items.forEach(it=>counts[catOf(it)]++);
   const cats={};hotspots.forEach(h=>{if(h.category)cats[h.category]=(cats[h.category]||0)+1});
   const max=Math.max(1,...Object.values(cats));
-  main.innerHTML=`<div class="grid">
-   <div class="card numcard"><div class="num">${items.length}</div><div class="lbl">内容库总条数</div></div>
-   <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">我的故事</div></div>
-   <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">公开内容</div></div>
-   
-   <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">答疑精选</div></div>
-   <div class="card numcard"><div class="num">9</div><div class="lbl">AI工具</div></div></div>
-   `;
+  main.innerHTML=``;
   bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
   return;
  }
