@@ -461,15 +461,7 @@ function hotRow(h,i){
 function render(){
  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===curTab));
  const main=$("#main"),items=allItems();
- if(curTab==="home"){
-  const counts={topics:0,scripts:0,viral:0,inspiration:0,review:0,material:0};
-  items.forEach(it=>counts[catOf(it)]++);
-  const cats={};hotspots.forEach(h=>{if(h.category)cats[h.category]=(cats[h.category]||0)+1});
-  const max=Math.max(1,...Object.values(cats));
-  main.innerHTML=`<h2 class="sec">精选</h2><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/ABV9LfirRugJ2t28GESHmQ" target="_blank" rel="noopener" style="text-decoration:none"><h3>废了10个抖音号后，我靠 AI 视频一个月涨了30万粉</h3><p>点开阅读</p></a><a class="card" href="mimang.html" rel="noopener" style="text-decoration:none"><h3>迷茫必看：穷二代闯荡社会的经历</h3><p>点开直接看</p></a><a class="card" href="course.html" target="_blank" rel="noopener" style="text-decoration:none"><h3>江湖AI课程介绍</h3><p>学习的请看</p></a><a class="card" href="prompts.html" style="text-decoration:none"><h3>短视频文案提示词</h3><p>免费，点开直接看</p></a></div>`;
-  bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
-  return;
- }
+ if(curTab==="home"){main.innerHTML="";return;}
  if(curTab==="hot"){
   const list=hotspots.filter(h=>matchQ(h.platform+h.title+h.category));
   main.innerHTML=`<h2 class="sec">热点发现（${hotLive?"实时抓取":"缓存数据 · "+hotDate}，共${hotspots.length}条）</h2>
