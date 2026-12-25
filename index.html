@@ -486,15 +486,15 @@ function render(){
   $("#refreshHot").onclick=()=>refreshHotspots(true);return;
  }
  if(curTab==="articles"){
-  main.innerHTML=`<h2 class="sec">公众号文章</h2><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/7xvB1KzLNtoV8H3JZeRaIg" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">社群</span><h3>狼途腾思维成长社群</h3><p>点开加入社群</p></a><a class="card" href="https://mp.weixin.qq.com/s/0kbfxBnaIjzWN3bEpVpHVA" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">公众号</span><h3>江湖见闻录合集</h3><p>点开阅读全部文章</p></a><a class="card" href="https://mp.weixin.qq.com/s/ABV9LfirRugJ2t28GESHmQ" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">战绩</span><h3>废了10个抖音号后，我靠 AI 视频一个月涨了30万粉</h3><p>点开阅读</p></a></div><p style="color:#8d8471;margin-top:14px">更多文章陆续同步中。想看哪篇、想聊哪个难题，加微信 JH1605583737。</p>`;
+  main.innerHTML=`<h2 class="sec">公众号文章</h2><div class="grid"><a class="card" href="https://mp.weixin.qq.com/s/7xvB1KzLNtoV8H3JZeRaIg" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">社群</span><h3>狼途腾思维成长社群</h3><p>点开加入社群</p></a><a class="card" href="https://mp.weixin.qq.com/s/0kbfxBnaIjzWN3bEpVpHVA" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">公众号</span><h3>江湖见闻录合集</h3><p>点开阅读全部文章</p></a><a class="card" href="https://mp.weixin.qq.com/s/ABV9LfirRugJ2t28GESHmQ" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">战绩</span><h3>废了10个抖音号后，我靠 AI 视频一个月涨了30万粉</h3><p>点开阅读</p></a><a class="card" href="mimang.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>迷茫必看：穷二代闯荡社会的经历</h3><p>点开直接看</p></a></div><p style="color:#8d8471;margin-top:14px">更多文章陆续同步中。想看哪篇、想聊哪个难题，加微信 JH1605583737。</p>`;
   return;
  }
  if(curTab==="course"){
-  main.innerHTML=`<h2 class="sec">课程介绍</h2><div class="grid"><a class="card" href="course.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">课程</span><h3>江湖AI课程介绍（学习的请看）</h3><p>点开查看课程介绍</p></a><a class="card" href="mimang.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>迷茫必看：穷二代闯荡社会的经历</h3><p>点开直接看</p></a><a class="card" href="ai-tools.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>大模型工具大全</h3><p>点开直接看</p></a></div><p style="color:#8d8471;margin-top:14px">想报名或咨询，加微信 JH1605583737。</p>`;
+  main.innerHTML=`<h2 class="sec">课程介绍</h2><div class="grid"><a class="card" href="course.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">课程</span><h3>江湖AI课程介绍（学习的请看）</h3><p>点开查看课程介绍</p></a></div><p style="color:#8d8471;margin-top:14px">想报名或咨询，加微信 JH1605583737。</p>`;
   return;
  }
  if(curTab==="staff"){
-  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">填上主题，AI 直接生成脚本和分镜，点开就能用。</p>
+  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">填上主题，AI 直接生成脚本和分镜，点开就能用。</p><div class="grid" style="margin-bottom:14px"><a class="card" href="ai-tools.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tag">资料</span><h3>大模型工具大全</h3><p>点开直接看</p></a></div>
   <div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
   bindCards();return;
  }
