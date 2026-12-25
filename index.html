@@ -300,7 +300,7 @@ body{background-image:linear-gradient(rgba(243,236,220,.88),rgba(243,236,220,.94
 <div class="gcard" data-tab="articles" style="background:#f3e2c7;cursor:pointer;border-radius:18px;padding:22px"><b>必看干货 ›</b><span>狼途腾社群、互联网赚钱实录、职场升迁、送礼江湖、人性天书，点开逐篇看</span></div><div class="gcard" data-tab="inspiration" style="background:#dce8d8;cursor:pointer;border-radius:18px;padding:22px"><b>答疑精选 ›</b><span>事业单位、领导安排、拜访时机、奖金送礼，真实难题怎么解</span></div>
 <div class="gcard" data-tab="course" style="background:#f2d5cf;cursor:pointer;border-radius:18px;padding:22px"><b>课程介绍 ›</b><span>AI视频从选题脚本到成片变现，学什么、怎么学、适合谁，点开看全</span></div><div class="gcard" data-tab="free" style="background:#d9e6f2;cursor:pointer;border-radius:18px;padding:22px"><b>免费资料 ›</b><span>迷茫必看、文案提示词、脚本提示词、抖音起号要点，免费点开看</span></div><div class="gcard" data-tab="staff" style="background:#e6ddf2;cursor:pointer;border-radius:18px;padding:22px"><b>AI工具 ›</b><span>即梦可灵海螺、ChatGPT Claude Gemini等29个工具，点开直达</span></div>
 </div>
-<script>document.querySelectorAll(".gcard").forEach(function(c){c.onclick=function(){var b=document.querySelector('nav.tabs button[data-tab="'+c.dataset.tab+'"]');if(b){b.click();b.scrollIntoView({behavior:"smooth",block:"start"});}}});</script>
+<script>document.querySelectorAll(".gcard").forEach(function(c){c.onclick=function(){var b=document.querySelector('nav.tabs button[data-tab="'+c.dataset.tab+'"]');if(b){goTab(c.dataset.tab);}}});</script>
    
 <div class="searchbar"><input id="q" type="search" placeholder="输入关键词，搜抖音、小红书、B站…"><button class="btn primary" id="goSearch">搜索</button></div>
 
@@ -649,5 +649,5 @@ $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 </div>
 <button id="tipClose" style="margin-top:16px;background:#2b2620;color:#fff;border:none;border-radius:999px;padding:10px 34px;font-size:15px;cursor:pointer">关闭</button>
 </div></div>
-<script>var tm=document.getElementById("tipModal");document.getElementById("tipBtn").onclick=function(){tm.style.display="flex"};document.getElementById("tipClose").onclick=function(){tm.style.display="none"};tm.onclick=function(e){if(e.target===tm)tm.style.display="none"};</script><script>function copyWx(b){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");var o=b.textContent;b.textContent="已复制微信号";setTimeout(function(){b.textContent=o},1800)}window.goTab=function(t){try{curTab=t;render()}catch(e){}var n=document.querySelector("nav.tabs");if(n)n.scrollIntoView()}</script></body>
+<script>var tm=document.getElementById("tipModal");document.getElementById("tipBtn").onclick=function(){tm.style.display="flex"};document.getElementById("tipClose").onclick=function(){tm.style.display="none"};tm.onclick=function(e){if(e.target===tm)tm.style.display="none"};</script><script>function copyWx(b){navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");var o=b.textContent;b.textContent="已复制微信号";setTimeout(function(){b.textContent=o},1800)}window.goTab=function(t){location.hash=t;try{curTab=t;render()}catch(e){}window.scrollTo(0,0)};if(location.hash){curTab=location.hash.slice(1);render()}</script></body>
 </html>
