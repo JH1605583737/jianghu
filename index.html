@@ -430,7 +430,7 @@ function render(){
   $("#refreshHot").onclick=()=>refreshHotspots(true);return;
  }
  if(curTab==="staff"){
-  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">点开任一工具：可复制模板，也可直接 AI 生成，不用填 Key。</p>
+  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">填上主题，AI 直接生成脚本和分镜，点开就能用。</p>
   <div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
   bindCards();return;
  }
