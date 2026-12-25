@@ -452,7 +452,7 @@ function empTemplate(e){
 }
 function matchQ(text){const q=$("#q").value.trim();return !q||text.toLowerCase().includes(q.toLowerCase())}
 function itemCard(it){
- return `<div class="card" data-open="${it.id}" data-local="${it.local?1:0}"><span class="tag">${esc(it.tag)}</span><span class="tag">${esc(it.status||"")}</span>${it.local?'<span class="tag">本机新增</span>':""}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></div>`;
+ return `<div class="card" data-open="${it.id}" data-local="${it.local?1:0}"><span class="tag">${esc(it.tag)}</span>${''}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></div>`;
 }
 function hotRow(h,i){
  return `<div class="hot"><span class="rank">${i+1}</span><span class="plat">${esc(h.platform)}</span><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a><span class="heat">${esc(h.heat)}${h.category?" · "+esc(h.category):""}</span></div>`;
@@ -491,7 +491,7 @@ function render(){
  }
  const kindMap={inspiration:"inspiration",review:"review",material:"material"};
  const list=items.filter(it=>catOf(it)===curTab&&matchQ(it.title+it.body+it.tag));
- const canAdd=["inspiration","review","material"].includes(curTab);
+ const canAdd=false;
  main.innerHTML=`<h2 class="sec">${TABS.find(t=>t[0]===curTab)[1]}（${list.length}条）</h2>
  ${canAdd?`<button class="btn" id="addBtn">＋ 新增（存本机浏览器）</button>
  <div class="addform" id="addForm"><input id="addTitle" placeholder="标题"><textarea id="addBody" rows="4" placeholder="正文"></textarea>
