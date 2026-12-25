@@ -222,6 +222,7 @@ header h1{font-size:64px;font-weight:900;letter-spacing:22px;text-indent:22px}
 
 header h1,.pname,h2.sec{font-family:"Songti SC","STSong","SimSun","NSimSun",serif;font-weight:900}
 header .meta b{color:#241f18}
+.searchbar,#chips,#engines{display:none!important}
 </style>
 </head>
 <body>
@@ -304,7 +305,11 @@ const ITEMS=[
 [48,"inspiration","灵感","他不是变了，只是终于不用再装了","利益面前人品才显形。","待拍"],
 [49,"inspiration","灵感","领导为什么提拔会说话的","干活解决事，会说话解决人，决定去留的永远是人。","待拍"],
 [50,"inspiration","灵感","帮人帮到最后成了仇","江湖最贵的学费叫「我以为我们关系好」。","待拍"],
-[51,"video","拆解模板","爆款拆解表模板（六项+评分100）","基础信息：链接/标题、平台/账号/发布时间/时长、点赞/评论/收藏/转发、目标人群、核心主题、观众看完想做什么。\n\n拆解六项（每项记：记录什么/关键问题/可复用的点）：\n1) 封面标题：大字/原文/表情，第一眼看懂？有数字/反差/悬念？\n2) 钩子前3秒：原话/画面/字幕，为什么不划走？\n3) 冲突：人物/观念/现实与期待，观众站哪边？\n4) 转折：时间点，意外但合理？回收悬念？\n5) 金句：原句/时间，能单独传播？\n6) 评论区：热评前5、争议点、能变下条选题的评论。\n\n评分满分100：封面标题15、钩子20、冲突15、转折15、金句15、评论区20，各分高/中/低档。85-100重点拆结构可复用；70-84挑高分项学；50-69可能靠选题时机不必全模仿；50以下谨慎复用。\n\n结论区：爆的核心原因、最值得复用的3个点、不能照抄的点、换成我的账号怎么改、可延展的下一条选题、我的版本标题/前3秒。\n\n示例：《月薪5000我为什么不再乱买衣服了》总分84。公式：具体人群+反常数字+日常冲突+心理转折+一句金句+评论区晒经历。","常用"]
+[51,"video","拆解模板","爆款拆解表模板（六项+评分100）","基础信息：链接/标题、平台/账号/发布时间/时长、点赞/评论/收藏/转发、目标人群、核心主题、观众看完想做什么。\n\n拆解六项（每项记：记录什么/关键问题/可复用的点）：\n1) 封面标题：大字/原文/表情，第一眼看懂？有数字/反差/悬念？\n2) 钩子前3秒：原话/画面/字幕，为什么不划走？\n3) 冲突：人物/观念/现实与期待，观众站哪边？\n4) 转折：时间点，意外但合理？回收悬念？\n5) 金句：原句/时间，能单独传播？\n6) 评论区：热评前5、争议点、能变下条选题的评论。\n\n评分满分100：封面标题15、钩子20、冲突15、转折15、金句15、评论区20，各分高/中/低档。85-100重点拆结构可复用；70-84挑高分项学；50-69可能靠选题时机不必全模仿；50以下谨慎复用。\n\n结论区：爆的核心原因、最值得复用的3个点、不能照抄的点、换成我的账号怎么改、可延展的下一条选题、我的版本标题/前3秒。\n\n示例：《月薪5000我为什么不再乱买衣服了》总分84。公式：具体人群+反常数字+日常冲突+心理转折+一句金句+评论区晒经历。","常用"],[9001,"video","免费资料","师徒对话30条金句（免费领）","1. 恩大成仇，别把好心借成债。\n2. 善良要有牙，没边界的善良只会喂大索取。\n3. 免费的东西，往往拿你当价钱。\n4. 借钱之前先想清楚：这钱你是准备要回来，还是准备送出去？\n5. 当众夸你的人，最要小心。\n6. 关系再好，也别把话说满。\n7. 真正的富贵，是有选择的权利。\n8. 他对你好，未必是真心。\n完整30条，点学习咨询加微信免费领。","免费"],
+[9002,"video","免费资料","人情世故避坑清单（免费领）","1. 不借钱给不守时的人。\n2. 不替人做担保。\n3. 酒桌上不答应事。\n4. 亲戚合伙先小人后君子。\n5. 帮忙帮到点子上，不包办。\n完整清单点学习咨询加微信免费领。","免费"],
+[9003,"inspiration","答疑精选","问：朋友借钱不还，还要不要催？","答：催一次是提醒，催三次是自贱。钱要不回来，就当花钱认清一个人，往后他的事一概不沾。","精选"],
+[9004,"inspiration","答疑精选","问：亲戚总占便宜，怎么开口？","答：不翻脸，只设界。这次帮不了，下次再说。拒绝两次，他就懂了。","精选"],
+[9005,"inspiration","答疑精选","问：同事抢功劳怎么办？","答：不争一时，留证据。关键场合把话说在前面，让领导听见你的名字。","精选"]
 ];
 const HOTSPOTS=[
 ["抖音","人民日报：“经济寒冬论”是流感病毒","12.0M","商业财经","https://feedmcp.com/tools/hot-search/douyin/"],
@@ -367,7 +372,7 @@ function catOf(it){
  if(it.kind==="review")return"review";
  return"material";
 }
-const TABS=[["home","全景大厅"],["hot","热点发现"],["topics","选题库"],["scripts","脚本库"],["viral","爆款库"],["inspiration","灵感卡片"],["review","复盘笔记"],["material","素材库"],["staff","数字员工"]];
+const TABS=[["home","首页"],["topics","每日选题"],["scripts","爆款脚本"],["viral","免费资料"],["inspiration","答疑精选"],["staff","AI工具"]];
 let curTab="home";
 const EMPLOYEES=[
 ["一键出片包","填个主题，一次出选题+脚本+分镜+标题全套","你是「江湖见闻录」的全能员工。账号定位：AI师徒对话讲人性、利益、人情世故，横屏60秒。\n我给你一个主题，你一次输出全套：\n1) 爆款标题3个（20字内，前10字出冲突词）\n2) 60秒师徒脚本：钩子0-3秒/冲突3-18/升级18-35/转折35-50/金句50-60，每句台词≤15字，标明师父/徒弟\n3) 8镜分镜表：镜号/时长/画面/台词/机位\n4) 封面大字文案（两行内）\n5) 简介+3-5个标签+置顶评论站队问题\n我的主题："],
@@ -401,17 +406,12 @@ function render(){
   const max=Math.max(1,...Object.values(cats));
   main.innerHTML=`<div class="grid">
    <div class="card numcard"><div class="num">${items.length}</div><div class="lbl">内容库总条数</div></div>
-   <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">选题</div></div>
-   <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">脚本与分镜</div></div>
-   <div class="card numcard"><div class="num">${hotspots.length}</div><div class="lbl">热点（${hotLive?"实时抓取":"缓存 "+hotDate}）</div></div>
-   <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">灵感卡片</div></div>
-   <div class="card numcard"><div class="num">9</div><div class="lbl">数字员工</div></div></div>
-   <h2 class="sec">今日热点 TOP8</h2><div id="hotMsg" style="color:#a99a7d;font-size:13px;margin-bottom:8px"></div>
-   ${hotspots.slice(0,8).map(hotRow).join("")}
-   <button class="btn" id="refreshHot">刷新热点</button>
-   <h2 class="sec">行业热度（按热点分类计数）</h2>
-   ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span class="name">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div><span>${v}</span></div>`).join("")}
-   <h2 class="sec">数字员工</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
+   <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">每日选题</div></div>
+   <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">爆款脚本</div></div>
+   <div class="card numcard"><div class="num">3000+</div><div class="lbl">解答难题</div></div>
+   <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">答疑精选</div></div>
+   <div class="card numcard"><div class="num">9</div><div class="lbl">AI工具</div></div></div>
+   <h2 class="sec">AI工具 · 一键出片</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
   bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
   return;
  }
@@ -424,7 +424,7 @@ function render(){
   $("#refreshHot").onclick=()=>refreshHotspots(true);return;
  }
  if(curTab==="staff"){
-  main.innerHTML=`<h2 class="sec">数字员工</h2><p style="color:#a99a7d;margin-bottom:12px">点开任一员工：可复制模板，也可直接 AI 生成，不用填 Key。</p>
+  main.innerHTML=`<h2 class="sec">AI工具</h2><p style="color:#a99a7d;margin-bottom:12px">点开任一员工：可复制模板，也可直接 AI 生成，不用填 Key。</p>
   <div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
   bindCards();return;
  }
