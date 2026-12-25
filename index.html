@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>江湖见闻录</title>
+<meta name="description" content="书里不教的道理，江湖里都有答案。我知道你该懂什么，社会上却从来无人跟你说。">
+<meta property="og:title" content="江湖见闻录">
+<meta property="og:description" content="书里不教的道理，江湖里都有答案 · 全网50w+粉丝">
+<meta property="og:image" content="https://jh1605583737.github.io/jianghu/avatar.jpg">
+<meta property="og:url" content="https://jh1605583737.github.io/jianghu/">
+<meta property="og:type" content="website">
+<link rel="icon" href="avatar.jpg">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0d0b08;color:#ece5d8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
@@ -222,9 +230,10 @@ function catOf(it){
  if(it.kind==="review")return"review";
  return"material";
 }
-const TABS=[["home","全景大厅"],["hot","热点发现"],["topics","选题库"],["scripts","脚本库"],["viral","爆款库"],["inspiration","灵感卡片"],["review","复盘笔记"],["material","素材库"],["staff","8大数字员工"]];
+const TABS=[["home","全景大厅"],["hot","热点发现"],["topics","选题库"],["scripts","脚本库"],["viral","爆款库"],["inspiration","灵感卡片"],["review","复盘笔记"],["material","素材库"],["staff","数字员工"]];
 let curTab="home";
 const EMPLOYEES=[
+["一键出片包","填个主题，一次出选题+脚本+分镜+标题全套","你是「江湖见闻录」的全能员工。账号定位：AI师徒对话讲人性、利益、人情世故，横屏60秒。\n我给你一个主题，你一次输出全套：\n1) 爆款标题3个（20字内，前10字出冲突词）\n2) 60秒师徒脚本：钩子0-3秒/冲突3-18/升级18-35/转折35-50/金句50-60，每句台词≤15字，标明师父/徒弟\n3) 8镜分镜表：镜号/时长/画面/台词/机位\n4) 封面大字文案（两行内）\n5) 简介+3-5个标签+置顶评论站队问题\n我的主题："],
 ["选题员工","从人性/利益/人情世故/认知/财富五类出选题","你是「江湖见闻录」的选题员工。账号定位：AI师徒对话讲人性、利益、人情世故，横屏30/60秒。\n请按人性/利益/人情世故/认知/财富五类，每类给我4条选题，每条包含：标题（一句话冲突）、冲突点（一句）、结尾金句（一句）。标题参考公式：反常识断言+具体关系、身份代入+痛点结果、师父一句提醒+悬念、对比反差+利益冲突、问题直击+认知颠覆。\n我的需求："],
 ["拆解员工","按六项+100分拆爆款视频",null,51],
 ["脚本员工","60秒师徒脚本：钩子/冲突/升级/转折/金句",null,32],
@@ -259,13 +268,13 @@ function render(){
    <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">脚本与分镜</div></div>
    <div class="card numcard"><div class="num">${hotspots.length}</div><div class="lbl">热点（${hotLive?"实时抓取":"缓存 "+hotDate}）</div></div>
    <div class="card numcard"><div class="num">${counts.inspiration}</div><div class="lbl">灵感卡片</div></div>
-   <div class="card numcard"><div class="num">8</div><div class="lbl">数字员工</div></div></div>
+   <div class="card numcard"><div class="num">9</div><div class="lbl">数字员工</div></div></div>
    <h2 class="sec">今日热点 TOP8</h2><div id="hotMsg" style="color:#a99a7d;font-size:13px;margin-bottom:8px"></div>
    ${hotspots.slice(0,8).map(hotRow).join("")}
    <button class="btn" id="refreshHot">刷新热点</button>
    <h2 class="sec">行业热度（按热点分类计数）</h2>
    ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span class="name">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div><span>${v}</span></div>`).join("")}
-   <h2 class="sec">8大数字员工</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
+   <h2 class="sec">数字员工</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
   bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
   return;
  }
@@ -278,7 +287,7 @@ function render(){
   $("#refreshHot").onclick=()=>refreshHotspots(true);return;
  }
  if(curTab==="staff"){
-  main.innerHTML=`<h2 class="sec">8大数字员工</h2><p style="color:#a99a7d;margin-bottom:12px">点开任一员工：可复制模板，也可直接 AI 生成，不用填 Key。</p>
+  main.innerHTML=`<h2 class="sec">数字员工</h2><p style="color:#a99a7d;margin-bottom:12px">点开任一员工：可复制模板，也可直接 AI 生成，不用填 Key。</p>
   <div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
   bindCards();return;
  }
