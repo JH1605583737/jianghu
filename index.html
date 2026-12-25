@@ -222,7 +222,13 @@ function render(){
   items.forEach(it=>counts[catOf(it)]++);
   const cats={};hotspots.forEach(h=>{if(h.category)cats[h.category]=(cats[h.category]||0)+1});
   const max=Math.max(1,...Object.values(cats));
-  main.innerHTML=`<div class="grid">
+  main.innerHTML=`<div class="card" style="border-color:#c9a45c;background:linear-gradient(135deg,#241c10,#17130d);margin-bottom:14px">
+   <h3 style="font-size:19px">抖音 · 江湖</h3>
+   <p style="color:#d8c9a3;margin:6px 0">10万粉丝 · 获赞43.4万 · 合集《江湖见闻录》多条播放过百万</p>
+   <p style="color:#a99a7d;margin:6px 0 12px">山中听风雨，世间识人心。讲人性，讲利益，讲透人情世故。</p>
+   <a class="btn" style="display:inline-block;text-decoration:none" href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">打开抖音主页</a>
+   <button class="btn" id="copyDy">复制抖音号 89877830217</button></div>
+   <div class="grid">
    <div class="card numcard"><div class="num">${items.length}</div><div class="lbl">内容库总条数</div></div>
    <div class="card numcard"><div class="num">${counts.topics}</div><div class="lbl">选题</div></div>
    <div class="card numcard"><div class="num">${counts.scripts}</div><div class="lbl">脚本与分镜</div></div>
@@ -235,7 +241,7 @@ function render(){
    <h2 class="sec">行业热度（按热点分类计数）</h2>
    ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span class="name">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div><span>${v}</span></div>`).join("")}
    <h2 class="sec">8大数字员工</h2><div class="grid">${EMPLOYEES.map((e,i)=>`<div class="card" data-emp="${i}"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join("")}</div>`;
-  bindCards();const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
+  bindCards();const cd=$("#copyDy");if(cd)cd.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("89877830217");cd.textContent="已复制";};const rb=$("#refreshHot");if(rb)rb.onclick=()=>refreshHotspots(true);
   return;
  }
  if(curTab==="hot"){
