@@ -296,12 +296,9 @@ function openEmployee(i){
  const e=EMPLOYEES[i],tpl=empTemplate(e),s=aiSettings();
  const extra=`<div style="margin-top:18px;border-top:1px solid #3a2f1c;padding-top:14px">
  <h3 style="font-size:17px">AI生成</h3>
- <p style="font-size:13px;color:#a99a7d">直接写需求点生成就行，不用填 Key。想用自己的 Key 也可以填，只存本机浏览器。</p>
+ 
  <div class="addform" style="display:flex;border:none;padding:0">
- <label style="font-size:13px;color:#a99a7d">API地址</label><input id="aiBase" value="${esc(s.base)}">
- <label style="font-size:13px;color:#a99a7d">模型</label><input id="aiModel" value="${esc(s.model)}">
- <label style="font-size:13px;color:#a99a7d">API Key</label><input id="aiKey" type="password" value="${esc(s.key)}" placeholder="sk-…">
- <label style="font-size:13px;color:#a99a7d">你的需求（会连同上方模板一起发给AI）</label>
+ <label style="font-size:13px;color:#a99a7d">你的需求</label>
  <textarea id="aiReq" rows="3" placeholder="例如：给我一条关于借钱的60秒师徒脚本"></textarea>
  <div><button class="btn" id="aiGo">AI生成</button></div>
  <div id="aiMsg" style="font-size:14px;color:#d8c9a3"></div>
@@ -310,15 +307,13 @@ function openEmployee(i){
  </div></div>`;
  openModal(e[0],e[1],tpl,extra);
  $("#aiGo").onclick=async()=>{
-  const base=$("#aiBase").value.trim().replace(/\/+$/,""),model=$("#aiModel").value.trim(),key=$("#aiKey").value.trim(),req=$("#aiReq").value.trim();
-  localStorage.setItem(AI_KEY,JSON.stringify({base,model,key}));
+  const req=$("#aiReq").value.trim();
   const msg=$("#aiMsg"),out=$("#aiOut");
   if(!req){msg.textContent="先写你的需求。";return}
   msg.textContent="生成中…";out.textContent="";$("#aiOps").style.display="none";
   try{
    const msgs=[{role:"system",content:"你是「江湖见闻录」创作指挥中心的"+e[0]+"。简介：书里不教的道理，江湖里都有答案。底层出身，十年奋斗，小有成就。已为 3000+ 人解答过人际、职场等难题。严格按模板结构产出，中文，台词短句。\n模板如下：\n"+tpl},{role:"user",content:req}];
-   const r=key?await fetch(base+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model,messages:msgs})})
-    :await fetch("https://jianghu-ai-proxy.xiaye169198310.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs,max_tokens:1500})});
+   const r=await fetch("https://jianghu-ai-proxy.xiaye169198310.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs,max_tokens:1500})});
    const data=await r.json().catch(()=>null);
    if(!r.ok){const m=data&&data.error&&data.error.message?data.error.message:("HTTP "+r.status);throw new Error(m)}
    const text=data&&data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:"";
@@ -327,7 +322,7 @@ function openEmployee(i){
    $("#aiCopy").onclick=()=>copyText(text);
    $("#aiSave").onclick=()=>{const a=localItems();a.unshift({id:Date.now(),kind:"material",tag:e[0]+"生成",title:req.slice(0,40),body:text,status:"本地",local:true});saveLocal(a);msg.textContent="已存入本地素材库（本机浏览器）。"};
   }catch(err){
-   msg.textContent="生成失败："+(err&&err.message?err.message:err)+"。常见原因：Key 不对、余额不足、API地址或模型名写错、网络或跨域拦截。可先复制上方模板到任意AI工具使用。";
+   msg.textContent="生成失败："+(err&&err.message?err.message:err)+"。稍后再试，或先复制上方模板使用。";
   }
  };
 }
