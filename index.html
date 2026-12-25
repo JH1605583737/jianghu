@@ -100,7 +100,7 @@ body{padding-bottom:64px}}
    <div class="pname">江湖见闻录</div>
    <div class="pstats"><span><b>50w+</b>全网粉丝</span></div>
    <p class="pintro">书里不教的道理，江湖里都有答案<br>底层出身，十年奋斗，小有成就</p>
-   <div class="pbtns"><a class="btn primary" href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">关注抖音</a><a class="btn primary" href="https://mp.weixin.qq.com/s/0kbfxBnaIjzWN3bEpVpHVA" target="_blank" rel="noopener">关注公众号</a><button class="btn ghost" id="copyWx">咨询</button></div><p class="pintro" style="margin:16px 0 0;font-size:13px">我知道你该懂什么，社会上却从来无人跟你说</p>
+   <div class="pbtns"><a class="btn primary" href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">关注抖音</a><a class="btn primary" href="https://mp.weixin.qq.com/s/0kbfxBnaIjzWN3bEpVpHVA" target="_blank" rel="noopener">关注公众号</a><button class="btn primary" id="copyWx">学习咨询</button></div><p class="pintro" style="margin:16px 0 0;font-size:13px">我知道你该懂什么，社会上却从来无人跟你说</p>
    </section>
    
 <div class="searchbar"><input id="q" type="search" placeholder="搜索…"></div>
@@ -420,7 +420,7 @@ refreshHotspots(false);
 document.querySelectorAll(".bottomnav [data-go]").forEach(b=>b.onclick=()=>{curTab=b.dataset.go;render();window.scrollTo({top:0,behavior:"smooth"})});
 const cg=document.querySelector("#copyGzh");if(cg)cg.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("江湖见闻录");cg.textContent="已复制，去微信搜";};
 document.querySelectorAll(".quotes button").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.textContent);const o=b.textContent;b.textContent="已复制";setTimeout(()=>b.textContent=o,1200)});
-const cw=document.querySelector("#copyWx");if(cw)cw.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");cw.textContent="微信号已复制，去微信添加";setTimeout(()=>cw.textContent="咨询",2500)};
+const cw=document.querySelector("#copyWx");if(cw)cw.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("JH1605583737");cw.textContent="微信号已复制，去微信添加";setTimeout(()=>cw.textContent="学习咨询",2500)};
 </script>
 <nav class="bottomnav"><button data-go="home">主页</button><button data-go="hot">热点</button><button data-go="staff">员工</button><a href="https://v.douyin.com/x8VkN5DaSfs/" target="_blank" rel="noopener">关注</a></nav>
 </body>
