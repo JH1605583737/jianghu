@@ -629,7 +629,7 @@ function doSearch(){const kw=$("#q").value.trim();if(!kw){$("#q").focus();return
 $("#goSearch").onclick=doSearch;
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 </script>
-<nav class="bottomnav"><a href="index.html">首页</a><a href="free.html">免费资料</a><a href="tools.html">AI工具</a><button onclick="copyWx(this)">学习咨询</button></nav>
+<nav class="bottomnav"><a href="index.html">首页</a><a href="info.html">每日信息差</a><button onclick="navigator.clipboard&&navigator.clipboard.writeText('JH1605583737');this.textContent='微信号已复制'">学习咨询</button></nav>
 <button id="tipBtn" style="position:fixed;right:18px;bottom:86px;z-index:99;background:#b5462f;color:#fff;border:none;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(60,45,20,.3)">🍵 请我喝杯茶</button>
 <div id="tipModal" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(30,25,18,.72);align-items:center;justify-content:center;padding:18px">
 <div style="background:#fffdf7;border-radius:20px;padding:22px;max-width:640px;width:100%;text-align:center;max-height:92vh;overflow:auto">
