@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jh1605583737.github.io/jianghu/sitemap.xml
